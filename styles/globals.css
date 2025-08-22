@@ -1,0 +1,132 @@
+/* Import Alibaba PuHuiTi Font */
+@import url('https://puhuiti.oss-cn-hangzhou.aliyuncs.com/AlibabaPuHuiTi/AlibabaPuHuiTi-2-55-Regular.woff2') format('woff2');
+@import url('https://puhuiti.oss-cn-hangzhou.aliyuncs.com/AlibabaPuHuiTi/AlibabaPuHuiTi-2-65-Medium.woff2') format('woff2');
+@import url('https://puhuiti.oss-cn-hangzhou.aliyuncs.com/AlibabaPuHuiTi/AlibabaPuHuiTi-2-75-SemiBold.woff2') format('woff2');
+@import url('https://puhuiti.oss-cn-hangzhou.aliyuncs.com/AlibabaPuHuiTi/AlibabaPuHuiTi-2-85-Bold.woff2') format('woff2');
+
+/* Alibaba PuHuiTi Font Family */
+@font-face {
+  font-family: 'Alibaba PuHuiTi';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url('https://puhuiti.oss-cn-hangzhou.aliyuncs.com/AlibabaPuHuiTi/AlibabaPuHuiTi-2-55-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Alibaba PuHuiTi';
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url('https://puhuiti.oss-cn-hangzhou.aliyuncs.com/AlibabaPuHuiTi/AlibabaPuHuiTi-2-65-Medium.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Alibaba PuHuiTi';
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url('https://puhuiti.oss-cn-hangzhou.aliyuncs.com/AlibabaPuHuiTi/AlibabaPuHuiTi-2-75-SemiBold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Alibaba PuHuiTi';
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url('https://puhuiti.oss-cn-hangzhou.aliyuncs.com/AlibabaPuHuiTi/AlibabaPuHuiTi-2-85-Bold.woff2') format('woff2');
+}
+
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+body {
+  font-family: 'Alibaba PuHuiTi', sans-serif;
+  font-size: 14px;
+  color: #333;
+  background-color: #F9FAFB;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 强制所有元素使用阿里巴巴普惠体 */
+* {
+  font-family: 'Alibaba PuHuiTi', sans-serif !important;
+}
+
+/* Ant Design customizations */
+.ant-layout {
+  background-color: #F9FAFB;
+}
+
+/* Custom button hover effects */
+.ant-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(33, 155, 243, 0.15);
+  transition: all 0.2s ease;
+}
+
+/* Card hover effects */
+.ant-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  transition: all 0.3s ease;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Utility classes for spacing (2px multiples) */
+.mb-2 { margin-bottom: 2px; }
+.mb-4 { margin-bottom: 4px; }
+.mb-8 { margin-bottom: 8px; }
+.mb-16 { margin-bottom: 16px; }
+.mb-24 { margin-bottom: 24px; }
+.mb-32 { margin-bottom: 32px; }
+.mb-48 { margin-bottom: 48px; }
+.mb-64 { margin-bottom: 64px; }
+
+.mt-2 { margin-top: 2px; }
+.mt-4 { margin-top: 4px; }
+.mt-8 { margin-top: 8px; }
+.mt-16 { margin-top: 16px; }
+.mt-24 { margin-top: 24px; }
+.mt-32 { margin-top: 32px; }
+.mt-48 { margin-top: 48px; }
+.mt-64 { margin-top: 64px; }
+
+.p-2 { padding: 2px; }
+.p-4 { padding: 4px; }
+.p-8 { padding: 8px; }
+.p-16 { padding: 16px; }
+.p-24 { padding: 24px; }
+.p-32 { padding: 32px; }
+.p-48 { padding: 48px; }
+.p-64 { padding: 64px; }
+
+/* Text sizes */
+.text-12 { font-size: 12px; }
+.text-14 { font-size: 14px; }
+.text-16 { font-size: 16px; }
+.text-18 { font-size: 18px; }
+.text-20 { font-size: 20px; }
+.text-24 { font-size: 24px; }
+.text-28 { font-size: 28px; }
+.text-32 { font-size: 32px; }
+.text-36 { font-size: 36px; }
+.text-48 { font-size: 48px; }
+
+/* Primary color variations */
+.text-primary { color: #219BF3; }
+.bg-primary { background-color: #219BF3; }
