@@ -1,7 +1,7 @@
 import { ConfigProvider } from 'antd';
 import { AppProps } from 'next/app';
 import Head from 'next/head';
-import zhCN from 'antd/locale/zh_CN';
+import enUS from 'antd/locale/en_US';
 import '../styles/globals.css';
 
 // Custom theme configuration
@@ -80,18 +80,18 @@ function MyApp({ Component, pageProps }: AppProps) {
   return (
     <>
       <Head>
-        <title>网云穿 - 你的专属远程接入专家</title>
-        <meta name="description" content="网云穿提供专业的远程接入解决方案，支持各种企业级应用场景，连接99%以上主流软件。" />
+        <title>NetCloudTunnel - Your Dedicated Remote Access Expert</title>
+        <meta name="description" content="NetCloudTunnel provides professional remote access solutions, supporting various enterprise-level application scenarios and connecting to over 99% of mainstream software." />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.ico" />
-        <meta name="keywords" content="网云穿,远程接入,VPN,内网穿透,远程桌面,企业级应用" />
-        <meta name="author" content="网云穿团队" />
+        <meta name="keywords" content="NetCloudTunnel,remote access,VPN,network penetration,remote desktop,enterprise applications" />
+        <meta name="author" content="NetCloudTunnel Team" />
         
         {/* Open Graph */}
-        <meta property="og:title" content="网云穿 - 你的专属远程接入专家" />
-        <meta property="og:description" content="网云穿提供专业的远程接入解决方案，支持各种企业级应用场景，连接99%以上主流软件。" />
+        <meta property="og:title" content="NetCloudTunnel - Your Dedicated Remote Access Expert" />
+        <meta property="og:description" content="NetCloudTunnel provides professional remote access solutions, supporting various enterprise-level application scenarios and connecting to over 99% of mainstream software." />
         <meta property="og:type" content="website" />
-        <meta property="og:locale" content="zh_CN" />
+        <meta property="og:locale" content="en_US" />
         
         {/* Preconnect for Alibaba PuHuiTi Font */}
         <link rel="preconnect" href="https://puhuiti.oss-cn-hangzhou.aliyuncs.com" />
@@ -99,7 +99,7 @@ function MyApp({ Component, pageProps }: AppProps) {
       
       <ConfigProvider 
         theme={theme} 
-        locale={zhCN}
+        locale={enUS}
       >
         <Component {...pageProps} />
       </ConfigProvider>

@@ -9,110 +9,110 @@ const PurchasePage: React.FC = () => {
   const pricingPlans = [
     {
       id: 'basic',
-      name: '包月基础版',
-      subtitle: '白金免费用户',
+      name: 'Monthly Basic',
+      subtitle: 'Platinum Free User',
       price: 199,
       originalPrice: 299,
       color: '#8E9AAF',
       features: [
-        '带宽带宽30Mbps，7天后降为1Mbps到7月建议手动断开可继续使用'
+        'Bandwidth 30Mbps, reduced to 1Mbps after 7 days. Manual disconnect recommended after 7 months for continued use'
       ]
     },
     {
       id: 'personal',
-      name: '终身个人版',
-      subtitle: '终身使用',
+      name: 'Lifetime Personal',
+      subtitle: 'Lifetime Usage',
       price: 3999,
       originalPrice: 5999,
       color: '#F4A261',
       features: [
-        '开启连接数：【50-100】',
-        '不限流量',
-        '独享带宽/隧道',
-        '永久使用'
+        'Connection Count: [50-100]',
+        'Unlimited Traffic',
+        'Dedicated Bandwidth/Tunnel',
+        'Permanent Usage'
       ]
     },
     {
       id: 'business',
-      name: '终身商业版',
-      subtitle: '适用企业为内网提供',
+      name: 'Lifetime Business',
+      subtitle: 'Suitable for Enterprise Intranet',
       price: 9999,
       originalPrice: 15999,
       color: '#219BF3',
       popular: true,
       features: [
-        '独享带宽/隧道',
-        '不限流量',
-        '可搭建3个服务端口',
-        '支持所有协议',
-        '永久使用'
+        'Dedicated Bandwidth/Tunnel',
+        'Unlimited Traffic',
+        'Build up to 3 Service Ports',
+        'Support All Protocols',
+        'Permanent Usage'
       ]
     },
     {
       id: 'enterprise',
-      name: '企业定制',
-      subtitle: '按需求来专业化部署',
-      price: '联系报价',
+      name: 'Enterprise Custom',
+      subtitle: 'Professional Deployment by Requirements',
+      price: 'Contact for Quote',
       color: '#2B2D31',
       features: [
-        '二次开发',
-        '品牌OEM',
-        '企业功能定制服务',
-        '专属独享方案定制',
-        '企业级数据安全服务'
+        'Secondary Development',
+        'Brand OEM',
+        'Enterprise Feature Customization Services',
+        'Dedicated Exclusive Solution Customization',
+        'Enterprise-Grade Data Security Services'
       ]
     }
   ];
 
   const comparisonData = [
     {
-      feature: '使用时长',
-      basic: '1个月',
-      personal: '终身',
-      business: '终身'
+      feature: 'Usage Duration',
+      basic: '1 Month',
+      personal: 'Lifetime',
+      business: 'Lifetime'
     },
     {
-      feature: '可搭建隧道',
-      basic: '1条',
-      personal: '5条',
-      business: '无限制'
+      feature: 'Tunnel Setup',
+      basic: '1 Tunnel',
+      personal: '5 Tunnels',
+      business: 'Unlimited'
     },
     {
-      feature: '带宽限制',
-      basic: '1Mbps/隧道',
-      personal: '5Mbps/隧道',
-      business: '不限制'
+      feature: 'Bandwidth Limit',
+      basic: '1Mbps/Tunnel',
+      personal: '5Mbps/Tunnel',
+      business: 'Unlimited'
     },
     {
-      feature: '并发连接',
-      basic: '50-100条',
-      personal: '300条',
-      business: '无限制'
+      feature: 'Concurrent Connections',
+      basic: '50-100 Connections',
+      personal: '300 Connections',
+      business: 'Unlimited'
     },
     {
-      feature: '设备数量',
-      basic: '1台-天',
-      personal: '不限设',
-      business: '不限设'
+      feature: 'Device Count',
+      basic: '1 Device/Day',
+      personal: 'Unlimited Devices',
+      business: 'Unlimited Devices'
     }
   ];
 
   const faqData = [
     {
-      question: '在什么情况下需要用到网穿透服务？',
-      answer: '在没有公网IP的情况下，想在互联网访问到服务时，这时候需要用到网穿透服务以通过内网映射。'
+      question: 'When do you need network penetration services?',
+      answer: 'When you don\'t have a public IP and want to access services over the internet, you need network penetration services for internal network mapping.'
     },
     {
-      question: '是否可以开发票？',
-      answer: '任何付费都颁发发票，如需开具，请联系客服开具。（注明收据地址和邮寄户名信息。）'
+      question: 'Can invoices be issued?',
+      answer: 'Invoices are issued for all payments. If needed, please contact customer service. (Please specify the receipt address and mailing account information.)'
     },
     {
-      question: '免费版和付费版有什么区别？',
-      answer: '免费版有一个端口，且带宽有限制和访问速度限制，在有效期内功能并无差异。如需使用高级功能，需要购买付费版。'
+      question: 'What\'s the difference between free and paid versions?',
+      answer: 'The free version has one port with bandwidth and access speed limitations. Within the validity period, there are no functional differences. Advanced features require the paid version.'
     },
     {
-      question: '网云穿服务稳定吗？',
-      answer: '网云穿是用自建的高可用集群，保障业务的高可用度，多重点，是企业级的高可用服务器集群部署。'
+      question: 'Is NetCloudTunnel service stable?',
+      answer: 'NetCloudTunnel uses self-built high-availability clusters to ensure business high availability with multiple nodes and enterprise-grade high-availability server cluster deployment.'
     }
   ];
 
@@ -138,14 +138,14 @@ const PurchasePage: React.FC = () => {
               color: '#2B2D31',
               marginBottom: '16px'
             }}>
-              网云穿
+              NetCloudTunnel
             </Title>
             <Paragraph style={{ 
               fontSize: '20px', 
               color: '#666',
               marginBottom: '0'
             }}>
-              您的专属远程管理人工专家时刻为您保驾护航
+              Your Dedicated Remote Management Expert Always at Your Service
             </Paragraph>
           </div>
 
@@ -176,7 +176,7 @@ const PurchasePage: React.FC = () => {
                       fontSize: '14px',
                       fontWeight: '500'
                     }}>
-                      推荐
+                      Recommended
                     </div>
                   )}
                   
@@ -224,7 +224,7 @@ const PurchasePage: React.FC = () => {
                           )}
                         </div>
                         <Text style={{ color: '#666', fontSize: '14px' }}>
-                          {plan.id === 'basic' ? '/月' : '一次性付费'}
+                          {plan.id === 'basic' ? '/month' : 'One-time Payment'}
                         </Text>
                       </>
                     ) : (
@@ -273,7 +273,7 @@ const PurchasePage: React.FC = () => {
                       borderColor: plan.popular ? '#219BF3' : '#E5E7EB'
                     }}
                   >
-                    {plan.id === 'enterprise' ? '联系客服' : '立即购买'}
+                    {plan.id === 'enterprise' ? 'Contact Support' : 'Buy Now'}
                   </Button>
                 </Card>
               </Col>
@@ -293,7 +293,7 @@ const PurchasePage: React.FC = () => {
               marginBottom: '40px',
               color: '#2B2D31'
             }}>
-              功能/版本
+              Features / Versions
             </Title>
             
             <div style={{ overflowX: 'auto' }}>
@@ -308,7 +308,7 @@ const PurchasePage: React.FC = () => {
                       fontWeight: '600',
                       color: '#374151'
                     }}>
-                      功能对比
+                      Feature Comparison
                     </th>
                     <th style={{ 
                       padding: '16px', 
@@ -318,7 +318,7 @@ const PurchasePage: React.FC = () => {
                       fontWeight: '600',
                       color: '#374151'
                     }}>
-                      基础版
+                      Basic
                     </th>
                     <th style={{ 
                       padding: '16px', 
@@ -328,7 +328,7 @@ const PurchasePage: React.FC = () => {
                       fontWeight: '600',
                       color: '#374151'
                     }}>
-                      个人版
+                      Personal
                     </th>
                     <th style={{ 
                       padding: '16px', 
@@ -338,7 +338,7 @@ const PurchasePage: React.FC = () => {
                       fontWeight: '600',
                       color: '#219BF3'
                     }}>
-                      商业版
+                      Business
                     </th>
                   </tr>
                 </thead>

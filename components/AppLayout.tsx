@@ -22,17 +22,17 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
   const navigationItems = [
     {
       key: 'home',
-      label: '首页',
+      label: 'Home',
       href: '/',
     },
     {
       key: 'download',
-      label: '软件下载',
+      label: 'Download',
       href: '/download',
     },
     {
       key: 'purchase',
-      label: '服务购买',
+      label: 'Pricing',
       href: '/purchase',
     },
   ];
@@ -71,7 +71,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <img 
               src="/images/logo.png" 
-              alt="网云穿logo" 
+              alt="NetCloudTunnel logo" 
               style={{
                 height: '36px',
                 width: 'auto',
@@ -87,7 +87,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
                   fontWeight: '600'
                 }}
               >
-                网云穿
+                NetCloudTunnel
               </Text>
             </div>
           </div>
@@ -110,7 +110,6 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
             }}
             items={navigationItems.map(item => ({
               key: item.key,
-              icon: item.icon,
               label: item.label,
             }))}
           />
@@ -127,7 +126,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
                 padding: '4px 16px'
               }}
             >
-              注册
+              Register
             </Button>
             <Button 
               type="primary"
@@ -142,7 +141,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
                 height: '60px'
               }}
             >
-              免费试用
+              Free Trial
             </Button>
           </div>
         </div>
@@ -177,70 +176,70 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
               gap: '24px',
               flexWrap: 'wrap'
             }}>
-              {/* VIP专属服务 */}
+              {/* VIP Service */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flex: 1, minWidth: '200px' }}>
                 <img 
                   src="/images/vip-service.png" 
-                  alt="VIP专属服务" 
+                  alt="VIP Service" 
                   style={{ width: '32px', height: '32px' }}
                 />
                 <div>
                   <h4 style={{ color: '#fff', margin: '0 0 4px 0', fontSize: '16px', fontWeight: '600' }}>
-                    VIP专属服务
+                    VIP Service
                   </h4>
                   <p style={{ color: '#9CA3AF', margin: '0', fontSize: '14px' }}>
-                    个性化定制服务
+                    Personalized Custom Service
                   </p>
                 </div>
               </div>
 
-              {/* 0元免费使用 */}
+              {/* Free Trial */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flex: 1, minWidth: '200px' }}>
                 <img 
                   src="/images/free-use.png" 
-                  alt="0元免费使用" 
+                  alt="Free Trial" 
                   style={{ width: '32px', height: '32px' }}
                 />
                 <div>
                   <h4 style={{ color: '#fff', margin: '0 0 4px 0', fontSize: '16px', fontWeight: '600' }}>
-                    0元免费使用
+                    Free Trial
                   </h4>
                   <p style={{ color: '#9CA3AF', margin: '0', fontSize: '14px' }}>
-                    无费用体验服务
+                    No Cost Experience Service
                   </p>
                 </div>
               </div>
 
-              {/* 反馈与投诉 */}
+              {/* Feedback & Support */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flex: 1, minWidth: '200px' }}>
                 <img 
                   src="/images/feedback.png" 
-                  alt="反馈与投诉" 
+                  alt="Feedback & Support" 
                   style={{ width: '32px', height: '32px' }}
                 />
                 <div>
                   <h4 style={{ color: '#fff', margin: '0 0 4px 0', fontSize: '16px', fontWeight: '600' }}>
-                    反馈与投诉
+                    Feedback & Support
                   </h4>
                   <p style={{ color: '#9CA3AF', margin: '0', fontSize: '14px' }}>
-                    用户意见收集
+                    User Feedback Collection
                   </p>
                 </div>
               </div>
 
-              {/* 多渠道服务支持 */}
+              {/* Multi-Channel Support */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flex: 1, minWidth: '200px' }}>
                 <img 
                   src="/images/multi-channel.png" 
-                  alt="多渠道服务支持" 
+                  alt="Multi-Channel Support" 
                   style={{ width: '32px', height: '32px' }}
                 />
                 <div>
                   <h4 style={{ color: '#fff', margin: '0 0 4px 0', fontSize: '16px', fontWeight: '600' }}>
-                    多渠道服务支持
+                    Multi-Channel Support
                   </h4>
                   <p style={{ color: '#9CA3AF', margin: '0', fontSize: '14px' }}>
-                    全方位技术支持
+                    Comprehensive Technical Support
                   </p>
                 </div>
               </div>
@@ -257,19 +256,19 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
             {/* Column 1 - Company Info */}
             <div>
               <h3 style={{ color: '#fff', margin: '0 0 24px 0', fontSize: '18px', fontWeight: '600' }}>
-                网云穿
+                NetCloudTunnel
               </h3>
               <div style={{ marginBottom: '16px' }}>
                 <p style={{ color: '#9CA3AF', margin: '0 0 8px 0', fontSize: '14px' }}>
-                  公司地址：
+                  Company Address:
                 </p>
                 <p style={{ color: '#9CA3AF', margin: '0', fontSize: '14px', lineHeight: '1.5' }}>
-                  广东省深圳市南山区高新南四道18号创维半导体设计大厦西座14层
+                  14th Floor, West Block, Skyworth Semiconductor Design Building, No. 18 Gaoxin South 4th Road, Nanshan District, Shenzhen, Guangdong Province
                 </p>
               </div>
               <div>
                 <p style={{ color: '#9CA3AF', margin: '0 0 8px 0', fontSize: '14px' }}>
-                  联系电话：
+                  Contact Phone:
                 </p>
                 <p style={{ color: '#fff', margin: '0', fontSize: '14px', fontWeight: '500' }}>
                   400-028-1024
@@ -280,27 +279,27 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
             {/* Column 2 - Products */}
             <div>
               <h4 style={{ color: '#fff', margin: '0 0 24px 0', fontSize: '16px', fontWeight: '600' }}>
-                产品服务
+                Products & Services
               </h4>
               <ul style={{ listStyle: 'none', padding: '0', margin: '0' }}>
                 <li style={{ marginBottom: '12px' }}>
                   <a href="#" style={{ color: '#9CA3AF', textDecoration: 'none', fontSize: '14px' }}>
-                    内网穿透
+                    Network Penetration
                   </a>
                 </li>
                 <li style={{ marginBottom: '12px' }}>
                   <a href="#" style={{ color: '#9CA3AF', textDecoration: 'none', fontSize: '14px' }}>
-                    远程访问
+                    Remote Access
                   </a>
                 </li>
                 <li style={{ marginBottom: '12px' }}>
                   <a href="#" style={{ color: '#9CA3AF', textDecoration: 'none', fontSize: '14px' }}>
-                    智能路由
+                    Smart Routing
                   </a>
                 </li>
                 <li style={{ marginBottom: '12px' }}>
                   <a href="#" style={{ color: '#9CA3AF', textDecoration: 'none', fontSize: '14px' }}>
-                    企业解决方案
+                    Enterprise Solutions
                   </a>
                 </li>
               </ul>
@@ -309,27 +308,27 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
             {/* Column 3 - Support */}
             <div>
               <h4 style={{ color: '#fff', margin: '0 0 24px 0', fontSize: '16px', fontWeight: '600' }}>
-                技术支持
+                Technical Support
               </h4>
               <ul style={{ listStyle: 'none', padding: '0', margin: '0' }}>
                 <li style={{ marginBottom: '12px' }}>
                   <a href="#" style={{ color: '#9CA3AF', textDecoration: 'none', fontSize: '14px' }}>
-                    使用教程
+                    User Guide
                   </a>
                 </li>
                 <li style={{ marginBottom: '12px' }}>
                   <a href="#" style={{ color: '#9CA3AF', textDecoration: 'none', fontSize: '14px' }}>
-                    常见问题
+                    FAQ
                   </a>
                 </li>
                 <li style={{ marginBottom: '12px' }}>
                   <a href="#" style={{ color: '#9CA3AF', textDecoration: 'none', fontSize: '14px' }}>
-                    技术文档
+                    Documentation
                   </a>
                 </li>
                 <li style={{ marginBottom: '12px' }}>
                   <a href="#" style={{ color: '#9CA3AF', textDecoration: 'none', fontSize: '14px' }}>
-                    联系客服
+                    Contact Support
                   </a>
                 </li>
               </ul>
@@ -338,27 +337,27 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
             {/* Column 4 - Company */}
             <div>
               <h4 style={{ color: '#fff', margin: '0 0 24px 0', fontSize: '16px', fontWeight: '600' }}>
-                关于我们
+                About Us
               </h4>
               <ul style={{ listStyle: 'none', padding: '0', margin: '0' }}>
                 <li style={{ marginBottom: '12px' }}>
                   <a href="#" style={{ color: '#9CA3AF', textDecoration: 'none', fontSize: '14px' }}>
-                    公司介绍
+                    Company Profile
                   </a>
                 </li>
                 <li style={{ marginBottom: '12px' }}>
                   <a href="#" style={{ color: '#9CA3AF', textDecoration: 'none', fontSize: '14px' }}>
-                    新闻动态
+                    News & Updates
                   </a>
                 </li>
                 <li style={{ marginBottom: '12px' }}>
                   <a href="#" style={{ color: '#9CA3AF', textDecoration: 'none', fontSize: '14px' }}>
-                    招贤纳士
+                    Careers
                   </a>
                 </li>
                 <li style={{ marginBottom: '12px' }}>
                   <a href="#" style={{ color: '#9CA3AF', textDecoration: 'none', fontSize: '14px' }}>
-                    合作伙伴
+                    Partners
                   </a>
                 </li>
               </ul>
@@ -367,7 +366,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
             {/* Column 5 - QR Codes */}
             <div>
               <h4 style={{ color: '#fff', margin: '0 0 24px 0', fontSize: '16px', fontWeight: '600' }}>
-                扫码关注
+                Follow Us
               </h4>
               <div style={{ marginBottom: '24px' }}>
                 <div style={{ 
@@ -380,10 +379,10 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
                   alignItems: 'center',
                   justifyContent: 'center'
                 }}>
-                  <span style={{ fontSize: '12px', color: '#666' }}>微信</span>
+                  <span style={{ fontSize: '12px', color: '#666' }}>WeChat</span>
                 </div>
                 <p style={{ color: '#9CA3AF', margin: '0', fontSize: '12px' }}>
-                  微信公众号
+                  WeChat Official
                 </p>
               </div>
               <div>
@@ -400,7 +399,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
                   <span style={{ fontSize: '12px', color: '#666' }}>APP</span>
                 </div>
                 <p style={{ color: '#9CA3AF', margin: '0', fontSize: '12px' }}>
-                  手机客户端
+                  Mobile App
                 </p>
               </div>
             </div>
@@ -418,20 +417,20 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
           }}>
             <div style={{ display: 'flex', gap: '24px', flexWrap: 'wrap' }}>
               <a href="#" style={{ color: '#9CA3AF', textDecoration: 'none', fontSize: '14px' }}>
-                隐私政策
+                Privacy Policy
               </a>
               <a href="#" style={{ color: '#9CA3AF', textDecoration: 'none', fontSize: '14px' }}>
-                服务条款
+                Terms of Service
               </a>
               <a href="#" style={{ color: '#9CA3AF', textDecoration: 'none', fontSize: '14px' }}>
-                免责声明
+                Disclaimer
               </a>
               <a href="#" style={{ color: '#9CA3AF', textDecoration: 'none', fontSize: '14px' }}>
-                网站地图
+                Sitemap
               </a>
             </div>
             <p style={{ color: '#9CA3AF', margin: '0', fontSize: '14px' }}>
-              © 2024 网云穿. 保留所有权利 | 粤ICP备xxxxxxxx号
+              © 2024 NetCloudTunnel. All Rights Reserved | ICP License: xxxxxxxx
             </p>
           </div>
         </div>

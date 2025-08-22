@@ -27,69 +27,69 @@ const HomePage: React.FC = () => {
   const serviceFeatures = [
     {
       icon: <RocketOutlined style={{ fontSize: '24px', color: '#219BF3' }} />,
-      title: '企业私人定制',
-      description: '登录网云穿客户端在客户端添加映射，将内网端口映射至外网，'
+      title: 'Enterprise Customization',
+      description: 'Login to NetCloudTunnel client to add mappings, mapping internal network ports to external networks'
     },
     {
       icon: <SettingOutlined style={{ fontSize: '24px', color: '#219BF3' }} />,
-      title: '开通免费隧道',
-      description: '登录网云穿客户端在客户端添加映射，将内网端口映射至外网，'
+      title: 'Free Tunnel Setup',
+      description: 'Login to NetCloudTunnel client to add mappings, mapping internal network ports to external networks'
     },
     {
       icon: <DownloadOutlined style={{ fontSize: '24px', color: '#219BF3' }} />,
-      title: '下载客户端',
-      description: '登录网云穿客户端在客户端添加映射，将内网端口映射至外网，'
+      title: 'Download Client',
+      description: 'Login to NetCloudTunnel client to add mappings, mapping internal network ports to external networks'
     }
   ];
 
   // Product features data
   const productFeatures = [
-    { icon: <CloudServerOutlined />, title: '云端服务器', desc: '高性能云端服务器，保障业务稳定运行' },
-    { icon: <SecurityScanOutlined />, title: '全链路加密', desc: '端到端加密传输，确保数据安全可靠' },
-    { icon: <GlobalOutlined />, title: '异地组网', desc: '轻松实现跨地域网络互连，提升协作效率' },
-    { icon: <DatabaseOutlined />, title: '数据同步', desc: '实时数据同步服务，确保信息一致性' },
-    { icon: <MobileOutlined />, title: '移动办公', desc: '支持移动设备接入，随时随地高效办公' },
-    { icon: <DesktopOutlined />, title: '远程桌面', desc: '安全稳定的远程桌面连接，如同本地操作' },
-    { icon: <WifiOutlined />, title: '网络优化', desc: '智能网络路由优化，提供最佳连接体验' },
-    { icon: <ThunderboltOutlined />, title: '极速稳定', desc: '毫秒级响应速度，99.9%服务可用性保障' }
+    { icon: <CloudServerOutlined />, title: 'Cloud Servers', desc: 'High-performance cloud servers ensuring stable business operations' },
+    { icon: <SecurityScanOutlined />, title: 'End-to-End Encryption', desc: 'End-to-end encrypted transmission ensuring data security and reliability' },
+    { icon: <GlobalOutlined />, title: 'Multi-Site Networking', desc: 'Easily achieve cross-regional network interconnection, improving collaboration efficiency' },
+    { icon: <DatabaseOutlined />, title: 'Data Synchronization', desc: 'Real-time data synchronization services ensuring information consistency' },
+    { icon: <MobileOutlined />, title: 'Mobile Office', desc: 'Support mobile device access for efficient work anytime, anywhere' },
+    { icon: <DesktopOutlined />, title: 'Remote Desktop', desc: 'Secure and stable remote desktop connections, just like local operations' },
+    { icon: <WifiOutlined />, title: 'Network Optimization', desc: 'Intelligent network routing optimization providing the best connection experience' },
+    { icon: <ThunderboltOutlined />, title: 'Ultra-Fast & Stable', desc: 'Millisecond response time with 99.9% service availability guarantee' }
   ];
 
   // Usage steps
   const usageSteps = [
     {
       step: '01',
-      title: '免费注册',
-      description: '快速注册账号，立即体验我们的专业服务，注册过程简单快捷，无需繁琐验证'
+      title: 'Free Registration',
+      description: 'Quick account registration to immediately experience our professional services. The registration process is simple and fast with no complicated verification required'
     },
     {
       step: '02',
-      title: '内网隧道搭建',
-      description: '一键搭建专属内网隧道，采用先进的网络技术，确保连接的安全性和稳定性'
+      title: 'Internal Network Tunnel Setup',
+      description: 'One-click setup of dedicated internal network tunnels using advanced network technology to ensure connection security and stability'
     },
     {
       step: '03',
-      title: '开始使用服务',
-      description: '配置完成后即可开始使用，支持多种应用场景，满足不同业务需求'
+      title: 'Start Using Services',
+      description: 'Start using immediately after configuration is complete. Supports multiple application scenarios to meet different business needs'
     }
   ];
 
   // Company info sections
   const companyInfo = [
     {
-      title: '业务覆盖区域GLOBAL',
-      content: '业务覆盖全国各大城市及海外多个国家和地区，为企业提供全球化网络服务支持，确保业务无缝连接'
+      title: 'Global Business Coverage',
+      content: 'Business coverage across major cities nationwide and multiple countries and regions overseas, providing global network service support for enterprises, ensuring seamless business connectivity'
     },
     {
-      title: '完善的技术人员支撑',
-      content: '拥有资深的技术研发团队和专业的客服支持团队，提供7×24小时技术支持服务'
+      title: 'Comprehensive Technical Support',
+      content: 'Experienced technical R&D team and professional customer support team, providing 7×24 hour technical support services'
     },
     {
-      title: '隧道可高度定制',
-      content: '根据企业实际需求，提供个性化的隧道配置方案，满足不同行业、不同规模企业的具体需求'
+      title: 'Highly Customizable Tunnels',
+      content: 'Provide personalized tunnel configuration solutions based on actual enterprise needs, meeting specific requirements of different industries and enterprise scales'
     },
     {
-      title: '数据传输、终端安全保障',
-      content: '采用银行级安全标准，多重加密保护，确保企业数据传输和终端访问的绝对安全'
+      title: 'Data Transmission & Terminal Security',
+      content: 'Adopting bank-level security standards with multiple encryption protection, ensuring absolute security of enterprise data transmission and terminal access'
     }
   ];
 
@@ -131,7 +131,7 @@ const HomePage: React.FC = () => {
                       textShadow: '0 2px 4px rgba(255, 255, 255, 0.8)'
                     }}
                   >
-                    网云穿
+                    NetCloudTunnel
                   </Title>
                   <Title 
                     level={2}
@@ -155,8 +155,8 @@ const HomePage: React.FC = () => {
                       maxWidth: '800px'
                     }}
                   >
-                    为企业提供安全、稳定、高效的远程网络接入解决方案，支持多平台、多场景应用，
-                    让企业办公更加灵活便捷，业务运营更加高效。
+                    Providing enterprises with secure, stable, and efficient remote network access solutions, supporting multi-platform and multi-scenario applications,
+                    making enterprise office work more flexible and convenient, and business operations more efficient.
                   </Paragraph>
                 </div>
                 
@@ -190,31 +190,38 @@ const HomePage: React.FC = () => {
                 <Card
                   style={{
                     textAlign: 'left',
-                    height: '140px',
+                    minHeight: '140px',
+                    height: 'auto',
                     borderRadius: '12px',
                     border: '1px solid #FFF',
                     background: 'linear-gradient(180deg, rgba(242, 249, 255, 0.70) 0%, #FAFDFF 100%)',
                     boxShadow: '0 8px 12px 0 rgba(15, 44, 72, 0.08)',
-                    backdropFilter: 'blur(24px)'
+                    backdropFilter: 'blur(24px)',
+                    display: 'flex',
+                    flexDirection: 'column'
                   }}
-                  styles={{ body: { padding: '32px 20px' } }}
+                  styles={{ body: { padding: '32px 20px', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' } }}
                 >
-                  <Title level={4} style={{ 
-                    marginBottom: '16px', 
-                    color: '#000',
-                    fontSize: '18px',
-                    fontWeight: '600'
-                  }}>
-                    {feature.title}
-                  </Title>
-                  <Text style={{ 
-                    color: '#9EA2A6', 
-                    fontSize: '16px', 
-                    lineHeight: '1.5',
-                    display: 'block'
-                  }}>
-                    {feature.description}
-                  </Text>
+                  <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+                    <Title level={4} style={{ 
+                      marginBottom: '16px', 
+                      color: '#000',
+                      fontSize: '18px',
+                      fontWeight: '600',
+                      flex: '0 0 auto'
+                    }}>
+                      {feature.title}
+                    </Title>
+                    <Text style={{ 
+                      color: '#9EA2A6', 
+                      fontSize: '16px', 
+                      lineHeight: '1.5',
+                      display: 'block',
+                      flex: '1 1 auto'
+                    }}>
+                      {feature.description}
+                    </Text>
+                  </div>
                 </Card>
               </Col>
             ))}
@@ -227,7 +234,7 @@ const HomePage: React.FC = () => {
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: '64px' }}>
             <Title level={2} style={{ color: '#333', fontSize: '32px', marginBottom: '16px' }}>
-              可用于各种企业使用场景，适用99%以上主流软件
+              Suitable for Various Enterprise Use Cases, Compatible with 99%+ Mainstream Software
             </Title>
             
           </div>
@@ -239,7 +246,7 @@ const HomePage: React.FC = () => {
                   hoverable
                   style={{
                     textAlign: 'center',
-                    height: '160px',
+                    height: '240px',
                     border: 'none',
                     borderRadius: '8px'
                   }}
@@ -270,10 +277,10 @@ const HomePage: React.FC = () => {
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
           <div style={{ textAlign: 'left', marginBottom: '64px' }}>
             <Title level={2} style={{ color: '#333', fontSize: '32px', marginBottom: '16px' }}>
-              产品使用方法
+              How to Use Our Product
             </Title>
             <Text style={{ fontSize: '18px', color: '#666' }}>
-              只需简单三步，即可享受我们提供的优质服务，操作简单，快速上手
+              Just three simple steps to enjoy our high-quality services. Simple operation, quick to get started
             </Text>
           </div>
           
@@ -322,10 +329,10 @@ const HomePage: React.FC = () => {
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
           <div style={{ textAlign: 'left', marginBottom: '64px' }}>
             <Title level={2} style={{ color: '#333', fontSize: '32px', marginBottom: '16px' }}>
-              产品优势
+              Product advantages
             </Title>
             <Text style={{ fontSize: '18px', color: '#666' }}>
-              网云穿-致力于道技术本质高生产力
+              NetCloud Pass - Committed to the essence of technology and high productivity
             </Text>
           </div>
           
@@ -338,20 +345,20 @@ const HomePage: React.FC = () => {
                   <Col xs={12}>
                     <div style={{ textAlign: 'left' }}>
                       <div style={{ color: '#219BF3', fontSize: '28px', fontWeight: '600', lineHeight: '1', marginBottom: '8px' }}>
-                        270<span style={{ fontSize: '24px' }}>万</span>
+                        270<span style={{ fontSize: '16px' }}> W </span>
                       </div>
                       <div style={{ color: '#666', fontSize: '16px' }}>
-                        累计用户服务
+                        Accumulated user services
                       </div>
                     </div>
                   </Col>
                   <Col xs={12}>
                     <div style={{ textAlign: 'left' }}>
                       <div style={{ color: '#219BF3', fontSize: '28px', fontWeight: '600', lineHeight: '1', marginBottom: '8px' }}>
-                        270<span style={{ fontSize: '24px' }}>万</span>
+                        270<span style={{ fontSize: '16px' }}> W </span>
                       </div>
                       <div style={{ color: '#666', fontSize: '16px' }}>
-                        企业用户人数
+                        Number of enterprise users
                       </div>
                     </div>
                   </Col>
@@ -364,16 +371,16 @@ const HomePage: React.FC = () => {
                   background: 'linear-gradient(180deg, rgba(242, 249, 255, 0.30) 0%, rgba(242, 249, 255, 0.60) 100%)',
                   backdropFilter: 'blur(24px)',
                   padding: '40px',
-                  minHeight: '280px',
+                  minHeight: '310px',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'top'
                 }}>
                   <Title level={3} style={{ color: '#333', fontSize: '24px', marginBottom: '16px' }}>
-                    金融级稳定性
+                    Financial grade stability
                   </Title>
                   <Text style={{ color: '#666', fontSize: '14px', lineHeight: '1.6' }}>
-                    网云穿相对同类产品具有显着的优势：稳定性高、价格低、性能强、兼容性超强
+                    NetCloud Wear has significant advantages over similar products: high stability, low price, strong performance, and super compatibility
                   </Text>
                 </div>
               </div>
@@ -394,11 +401,11 @@ const HomePage: React.FC = () => {
               }}>
                 <div>
                   <Title level={3} style={{ color: '#333', fontSize: '24px', marginBottom: '16px' }}>
-                    四大优势点
+                    Four major advantages
                   </Title>
                   
                   <Text style={{ color: '#666', fontSize: '14px', lineHeight: '1.6', marginBottom: '32px', display: 'block' }}>
-                    网云穿相对同类产品具有显著的优势：稳定性高、价格低、性能强横、兼容性超强
+                    NetCloud Wear has significant advantages over similar products: high stability, low price, strong performance, and super compatibility
                   </Text>
                   
                   <Row gutter={[16, 24]}>
@@ -419,7 +426,7 @@ const HomePage: React.FC = () => {
                           <SafetyCertificateOutlined />
                         </div>
                         <Text style={{ color: '#333', fontSize: '14px', fontWeight: '500' }}>
-                          超稳定
+                          ultra-stable
                         </Text>
                       </div>
                     </Col>
@@ -440,7 +447,7 @@ const HomePage: React.FC = () => {
                           <DollarOutlined />
                         </div>
                         <Text style={{ color: '#333', fontSize: '14px', fontWeight: '500' }}>
-                          低价格
+                          low price
                         </Text>
                       </div>
                     </Col>
@@ -461,7 +468,7 @@ const HomePage: React.FC = () => {
                           <RadarChartOutlined />
                         </div>
                         <Text style={{ color: '#333', fontSize: '14px', fontWeight: '500' }}>
-                          性能强
+                          high performance
                         </Text>
                       </div>
                     </Col>
@@ -482,7 +489,7 @@ const HomePage: React.FC = () => {
                           <HeartOutlined />
                         </div>
                         <Text style={{ color: '#333', fontSize: '14px', fontWeight: '500' }}>
-                          兼容好
+                          Good compatibility
                         </Text>
                       </div>
                     </Col>
@@ -499,10 +506,10 @@ const HomePage: React.FC = () => {
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
           <div style={{ textAlign: 'left', marginBottom: '64px' }}>
             <Title level={2} style={{ color: '#333', fontSize: '32px', marginBottom: '16px' }}>
-              关于网云穿
+              About Us
             </Title>
             <Paragraph style={{ fontSize: '14px', color: '#9EA2A6', maxWidth: '1200pxpx', margin: '0' }}>
-             网云穿的“内网穿透”，无需公网IP、无需路由端口映射就可以通过固定的域名实现ERP远程访问，而且搭建和操作过程非常简单，无需专业的运维人员进行管理，节省了非常的成本，全面提高了办公效率，是高效解决ERP远程访问难题的致胜法宝。网云穿动态域名是专门提供内网穿透服务的软件，其中端口映射、内网穿透的功能算是超实用也是需求超广泛的了。像我们个人做网站建设、视频监控，或者是企业使用FTP、OA、ERP等选择网云穿做解决方案都是很不错的。如果你有同样的需要，也可以对网云穿做更多相关的了解。
+             The "internal network penetration" of NetCloud enables ERP remote access through a fixed domain name without the need for a public IP address or routing port mapping. The setup and operation process is very simple, without the need for professional operation and maintenance personnel to manage, saving a lot of costs and comprehensively improving office efficiency. It is a winning weapon for efficiently solving the problem of ERP remote access. NetCloud dynamic domain name is a software specifically designed to provide intranet penetration services, with port mapping and intranet penetration functions being extremely practical and widely needed. Choosing cloud based solutions for personal website construction, video surveillance, or enterprise use of FTP, OA, ERP, etc. is a great option. If you have the same need, you can also learn more about NetCloud Wear.
             </Paragraph>
           </div>
           
@@ -511,7 +518,7 @@ const HomePage: React.FC = () => {
               <Col xs={24} sm={12} md={6} key={index}>
                 <Card
                   style={{
-                    height: '280px',
+                    height: '300px',
                     borderRadius: '12px',
                     border: '1px solid #FFF',
                     background: 'linear-gradient(180deg, #F7FBFF 0%, #FFF 100%)',
@@ -545,7 +552,7 @@ const HomePage: React.FC = () => {
                         height: 'auto'
                       }}
                     >
-                      查看详情
+                      View details
                     </Button>
                   </div>
                 </Card>
@@ -559,12 +566,12 @@ const HomePage: React.FC = () => {
       <section style={{ 
         padding: '80px 32px', 
         background: `url('/images/background.png')`,
-        Size:'1920px 200px',
+        backgroundSize:'1920px 200px',
         textAlign: 'center'
       }}>
-        <div style={{ maxWidth: '1920px', margin: 'auto', width: '1920px' }}>
+        <div style={{ maxWidth: '1920px', margin: '0', width: '1920px' }}>
           <Title level={2} style={{ color: '#0A0B0D', fontSize: '28px', marginBottom: '16px' }}>
-           注册即送免费体验通道
+           Register and receive a free trial channel ！
           </Title>
           
           <Button 
@@ -579,7 +586,7 @@ const HomePage: React.FC = () => {
               fontWeight: '500'
             }}
           >
-            立即体验
+            Try it now
           </Button>
         </div>
       </section>
