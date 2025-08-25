@@ -49,43 +49,63 @@ const TunnelPage: React.FC = () => {
   return (
     <AppLayout>
       {/* Hero Section */}
-      <div style={{ 
-        background: 'linear-gradient(135deg, #f5f9ff 0%, #e8f4fd 100%)',
-        padding: '80px 24px 40px'
-      }}>
+      <div 
+        style={{ 
+          background: 'linear-gradient(135deg, #f5f9ff 0%, #e8f4fd 100%)',
+          padding: '60px 16px 32px'
+        }}
+        className="section-responsive"
+      >
         <div style={{ maxWidth: '1200px', margin: '0 auto', textAlign: 'center' }}>
-          <Title level={1} style={{ fontSize: '36px', color: '#333', marginBottom: '16px' }}>
+          <Title 
+            level={1} 
+            style={{ fontSize: '32px', color: '#333', marginBottom: '16px' }}
+            className="title-mobile-large"
+          >
             Activate Dedicated Tunnel
           </Title>
-          <Paragraph style={{ fontSize: '18px', color: '#666', marginBottom: '32px' }}>
+          <Paragraph 
+            style={{ fontSize: '16px', color: '#666', marginBottom: '24px' }}
+            className="text-mobile-body"
+          >
             Quickly activate your dedicated network tunnel and enjoy secure, stable, high-speed remote connection services
           </Paragraph>
         </div>
       </div>
 
       {/* Features */}
-      <div style={{ padding: '60px 24px', background: '#fff' }}>
+      <div 
+        style={{ padding: '48px 16px', background: '#fff' }}
+        className="section-responsive"
+      >
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-          <Row gutter={[32, 32]}>
+          <div className="service-cards-grid">
             {tunnelFeatures.map((feature, index) => (
-              <Col xs={24} md={8} key={index}>
-                <Card
-                  style={{ textAlign: 'center', height: '200px', border: 'none' }}
-                  styles={{ body: { padding: '32px 24px' } }}
-                >
+              <Card
+                key={index}
+                style={{ textAlign: 'center', border: 'none' }}
+                styles={{ body: { padding: '24px 20px', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' } }}
+                className="card-mobile-padding"
+              >
                   <div style={{ marginBottom: '16px' }}>
                     {feature.icon}
                   </div>
-                  <Title level={4} style={{ marginBottom: '12px' }}>
+                  <Title 
+                    level={4} 
+                    style={{ marginBottom: '12px', fontSize: '16px' }}
+                    className="title-mobile-small"
+                  >
                     {feature.title}
                   </Title>
-                  <Text style={{ color: '#666' }}>
+                  <Text 
+                    style={{ color: '#666', fontSize: '14px' }}
+                    className="text-mobile-body"
+                  >
                     {feature.description}
                   </Text>
                 </Card>
-              </Col>
             ))}
-          </Row>
+          </div>
         </div>
       </div>
 

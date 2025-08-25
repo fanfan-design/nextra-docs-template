@@ -38,17 +38,17 @@ const RegisterPage: React.FC = () => {
         <meta name="description" content="NetCloudTunnel user registration page" />
       </Head>
       
-      <div style={{
-        minHeight: '100vh',
-        background: `url('/images/login-background.png')`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat',
-        display: 'flex',
-        alignItems: 'stretch',
-        justifyContent: 'flex-end',
-        position: 'relative'
-      }}>
+      <div 
+        style={{
+          minHeight: '100vh',
+          background: `url('/images/login-background.png')`,
+          display: 'flex',
+          alignItems: 'stretch',
+          justifyContent: 'flex-end',
+          position: 'relative'
+        }}
+        className="login-page-container bg-responsive"
+      >
         {/* Background overlay */}
         <div style={{
           position: 'absolute',
@@ -60,29 +60,36 @@ const RegisterPage: React.FC = () => {
           zIndex: 1
         }} />
         
-        {/* Right panel - 640x1080, tight to right edge with no margin */}
-        <div style={{
-          width: '640px',
-          height: '100vh',
-          background: 'rgba(255, 255, 255, 0.95)',
-          backdropFilter: 'blur(10px)',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'center',
-          alignItems: 'center',
-          zIndex: 2,
-          position: 'relative'
-        }}>
-          {/* Main content area */}
-          <div style={{
+        {/* Right panel - responsive width */}
+        <div 
+          style={{
             width: '100%',
-            maxWidth: '360px',
-            padding: '32px 24px',
-            flex: 1,
+            maxWidth: '640px',
+            height: '100vh',
+            background: 'rgba(255, 255, 255, 0.95)',
+            backdropFilter: 'blur(10px)',
             display: 'flex',
             flexDirection: 'column',
-            justifyContent: 'center'
-          }}>
+            justifyContent: 'center',
+            alignItems: 'center',
+            zIndex: 2,
+            position: 'relative'
+          }}
+          className="login-panel-responsive"
+        >
+          {/* Main content area */}
+          <div 
+            style={{
+              width: '100%',
+              maxWidth: '360px',
+              padding: '32px 24px',
+              flex: 1,
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'center'
+            }}
+            className="login-content-responsive"
+          >
             {/* Logo and title */}
             <div style={{ textAlign: 'center', marginBottom: '32px' }}>
               <div style={{
@@ -94,6 +101,7 @@ const RegisterPage: React.FC = () => {
                 <img
                   src="/images/logo.png"
                   alt="NetCloudTunnel Logo"
+                  className="logo-responsive"
                   style={{
                     height: '36px',
                     width: 'auto',

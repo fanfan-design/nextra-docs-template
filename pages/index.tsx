@@ -96,64 +96,70 @@ const HomePage: React.FC = () => {
   return (
     <AppLayout>
       {/* Hero Section with Banner Image */}
-      <section style={{
-        position: 'relative',
-        minHeight: '500px',
-        background: `url('/images/hero-banner.png')`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat',
-        display: 'flex',
-        alignItems: 'center',
-        overflow: 'hidden'
-      }}>
+      <section 
+        style={{
+          position: 'relative',
+          minHeight: '400px',
+          background: `url('/images/hero-banner.png')`,
+          display: 'flex',
+          alignItems: 'center',
+          overflow: 'hidden'
+        }}
+        className="hero-section-responsive hero-bg-responsive"
+      >
         {/* Content Container */}
-        <div style={{
-          maxWidth: '1200px',
-          margin: '0 auto',
-          padding: '80px 0px',
-          width: '100%',
-          zIndex: 2,
-          position: 'relative'
-        }}>
-          <Row gutter={[48, 32]} align="middle">
+        <div 
+          style={{
+            maxWidth: '1200px',
+            margin: '0 auto',
+            padding: '60px 16px',
+            width: '100%',
+            zIndex: 2,
+            position: 'relative'
+          }}
+          className="container-responsive"
+        >
+          <Row gutter={[24, 24]} align="middle">
             <Col xs={24} lg={14}>
               <Space direction="vertical" size="large" style={{ width: '100%' }}>
                 <div>
                   <Title 
                     level={1} 
                     style={{ 
-                      fontSize: '48px', 
+                      fontSize: '36px', 
                       fontWeight: '700',
                       color: '#333',
                       marginBottom: '16px',
                       lineHeight: '1.2',
                       textShadow: '0 2px 4px rgba(255, 255, 255, 0.8)'
                     }}
+                    className="title-mobile-large"
                   >
                     NetCloudTunnel
                   </Title>
                   <Title 
                     level={2}
                     style={{ 
-                      fontSize: '24px',
+                      fontSize: '20px',
                       color: '#555',
-                      marginBottom: '32px',
+                      marginBottom: '24px',
                       fontWeight: '500',
                       textShadow: '0 1px 2px rgba(255, 255, 255, 0.8)'
                     }}
+                    className="title-mobile-medium"
                   >
                  
                   </Title>
                   <Paragraph 
                     style={{ 
-                      fontSize: '18px',
+                      fontSize: '16px',
                       color: '#666',
-                      lineHeight: '1.8',
-                      marginBottom: '32pxpx',
+                      lineHeight: '1.6',
+                      marginBottom: '24px',
                       textShadow: '0 1px 2px rgba(255, 255, 255, 0.6)',
-                      maxWidth: '800px'
+                      maxWidth: '100%'
                     }}
+                    className="text-mobile-body"
                   >
                     Providing enterprises with secure, stable, and efficient remote network access solutions, supporting multi-platform and multi-scenario applications,
                     making enterprise office work more flexible and convenient, and business operations more efficient.
@@ -176,99 +182,115 @@ const HomePage: React.FC = () => {
       </section>
 
       {/* Service Features */}
-      <section style={{ 
-        padding: '0 24px 80px', 
-        background: 'transparent',
-        position: 'relative',
-        zIndex: 10,
-        marginTop: '-72px'
-      }}>
+      <section 
+        style={{ 
+          padding: '0 16px 60px', 
+          background: 'transparent',
+          position: 'relative',
+          zIndex: 10,
+          marginTop: '-60px'
+        }}
+        className="section-responsive"
+      >
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-          <Row gutter={[24, 32]} justify="center">
+          <div className="service-cards-grid">
             {serviceFeatures.map((feature, index) => (
-              <Col xs={24} md={8} key={index}>
-                <Card
-                  style={{
-                    textAlign: 'left',
-                    minHeight: '140px',
-                    height: 'auto',
-                    borderRadius: '12px',
-                    border: '1px solid #FFF',
-                    background: 'linear-gradient(180deg, rgba(242, 249, 255, 0.70) 0%, #FAFDFF 100%)',
-                    boxShadow: '0 8px 12px 0 rgba(15, 44, 72, 0.08)',
-                    backdropFilter: 'blur(24px)',
-                    display: 'flex',
-                    flexDirection: 'column'
+              <Card
+                key={index}
+                style={{
+                  textAlign: 'left',
+                  borderRadius: '12px',
+                  border: '1px solid #FFF',
+                  background: 'linear-gradient(180deg, rgba(242, 249, 255, 0.70) 0%, #FAFDFF 100%)',
+                  boxShadow: '0 8px 12px 0 rgba(15, 44, 72, 0.08)',
+                  backdropFilter: 'blur(24px)'
+                }}
+                styles={{ body: { padding: '24px 16px', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' } }}
+                className="card-mobile-padding"
+              >
+                <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+                  <Title level={4} style={{ 
+                    marginBottom: '12px', 
+                    color: '#000',
+                    fontSize: '16px',
+                    fontWeight: '600',
+                    flex: '0 0 auto'
                   }}
-                  styles={{ body: { padding: '32px 20px', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' } }}
-                >
-                  <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-                    <Title level={4} style={{ 
-                      marginBottom: '16px', 
-                      color: '#000',
-                      fontSize: '18px',
-                      fontWeight: '600',
-                      flex: '0 0 auto'
-                    }}>
-                      {feature.title}
-                    </Title>
-                    <Text style={{ 
-                      color: '#9EA2A6', 
-                      fontSize: '16px', 
-                      lineHeight: '1.5',
-                      display: 'block',
-                      flex: '1 1 auto'
-                    }}>
-                      {feature.description}
-                    </Text>
-                  </div>
-                </Card>
-              </Col>
+                  className="title-mobile-small"
+                  >
+                    {feature.title}
+                  </Title>
+                  <Text style={{ 
+                    color: '#9EA2A6', 
+                    fontSize: '14px', 
+                    lineHeight: '1.4',
+                    display: 'block',
+                    flex: '1 1 auto'
+                  }}
+                  className="text-mobile-body"
+                  >
+                    {feature.description}
+                  </Text>
+                </div>
+              </Card>
             ))}
-          </Row>
+          </div>
         </div>
       </section>
 
       {/* Product Features */}
-      <section style={{ padding: '80px 24px', background: '#fafbfc' }}>
+      <section 
+        style={{ padding: '60px 16px', background: '#fafbfc' }}
+        className="section-responsive"
+      >
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-          <div style={{ textAlign: 'center', marginBottom: '64px' }}>
-            <Title level={2} style={{ color: '#333', fontSize: '32px', marginBottom: '16px' }}>
+          <div style={{ textAlign: 'center', marginBottom: '48px' }}>
+            <Title 
+              level={2} 
+              style={{ color: '#333', fontSize: '28px', marginBottom: '16px' }}
+              className="title-mobile-medium"
+            >
               Suitable for Various Enterprise Use Cases, Compatible with 99%+ Mainstream Software
             </Title>
             
           </div>
           
-          <Row gutter={[24, 24]}>
+          <div className="product-cards-grid">
             {productFeatures.map((feature, index) => (
-              <Col xs={12} md={6} key={index}>
-                <Card
-                  hoverable
-                  style={{
-                    textAlign: 'center',
-                    height: '240px',
-                    border: 'none',
-                    borderRadius: '8px'
-                  }}
-                  styles={{ body: { padding: '24px 16px' } }}
+              <Card
+                key={index}
+                hoverable
+                style={{
+                  textAlign: 'center',
+                  border: 'none',
+                  borderRadius: '8px'
+                }}
+                styles={{ body: { padding: '20px 12px', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' } }}
+                className="card-mobile-padding"
+              >
+                <div style={{
+                  fontSize: '28px',
+                  color: '#219BF3',
+                  marginBottom: '10px'
+                }}>
+                  {feature.icon}
+                </div>
+                <Title 
+                  level={5} 
+                  style={{ marginBottom: '6px', fontSize: '14px' }}
+                  className="title-mobile-small"
                 >
-                  <div style={{
-                    fontSize: '32px',
-                    color: '#219BF3',
-                    marginBottom: '12px'
-                  }}>
-                    {feature.icon}
-                  </div>
-                  <Title level={5} style={{ marginBottom: '8px', fontSize: '16px' }}>
-                    {feature.title}
-                  </Title>
-                  <Text style={{ color: '#666', fontSize: '12px' }}>
-                    {feature.desc}
-                  </Text>
-                </Card>
-              </Col>
+                  {feature.title}
+                </Title>
+                <Text 
+                  style={{ color: '#666', fontSize: '11px' }}
+                  className="text-mobile-body"
+                >
+                  {feature.desc}
+                </Text>
+              </Card>
             ))}
-          </Row>
+          </div>
         </div>
       </section>
 
@@ -284,22 +306,18 @@ const HomePage: React.FC = () => {
             </Text>
           </div>
           
-          <Row gutter={[48, 32]} align="middle">
+          <Row gutter={[48, 32]} align="top">
             {usageSteps.map((step, index) => (
               <Col xs={24} md={8} key={index}>
-                <div style={{ textAlign: 'left' }}>
+                <div style={{ 
+                  textAlign: 'left'
+                }}>
                   <div style={{
-                    width: '80px',
-                    height: '80px',
-                    
-                    borderRadius: '50%',
-                    display: 'flex',
-                    alignItems: 'left',
-                    justifyContent: 'center',
-                    margin: '0 auto 24px',
-                    color: '#218AF3',
-                    fontSize: '24px',
-                    fontWeight: 'bold'
+                    margin: '0 0 24px 0',
+                    color: '#219BF3',
+                    fontSize: '32px',
+                    fontWeight: 'bold',
+                    textAlign: 'left'
                   }}>
                     {step.step}
                   </div>
@@ -317,15 +335,15 @@ const HomePage: React.FC = () => {
       </section>
 
       {/* Product Advantages */}
-      <section style={{ 
-        padding: '80px 24px', 
-        background: `url('/images/product-advantages-bg.png')`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat',
-        position: 'relative',
-        minHeight: '500px'
-      }}>
+      <section 
+        style={{ 
+          padding: '80px 24px', 
+          background: `url('/images/product-advantages-bg.png')`,
+          position: 'relative',
+          minHeight: '500px'
+        }}
+        className="bg-responsive"
+      >
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
           <div style={{ textAlign: 'left', marginBottom: '64px' }}>
             <Title level={2} style={{ color: '#333', fontSize: '32px', marginBottom: '16px' }}>
@@ -513,64 +531,64 @@ const HomePage: React.FC = () => {
             </Paragraph>
           </div>
           
-          <Row gutter={[32, 32]}>
+          <div className="about-cards-grid">
             {companyInfo.map((info, index) => (
-              <Col xs={24} sm={12} md={6} key={index}>
-                <Card
-                  style={{
-                    height: '300px',
-                    borderRadius: '12px',
-                    border: '1px solid #FFF',
-                    background: 'linear-gradient(180deg, #F7FBFF 0%, #FFF 100%)',
-                    boxShadow: '0 4px 12px 0 rgba(37, 39, 44, 0.06)',
-                    backdropFilter: 'blur(24px)',
-                    display: 'flex',
-                    flexDirection: 'column'
-                  }}
-                  styles={{ body: { padding: '20px', display: 'flex', flexDirection: 'column', textAlign: 'left', height: '100%', justifyContent: 'space-between' } }}
-                >
-                  <div style={{ flex: '0 0 auto' }}>
-                    <div style={{ marginBottom: '16px' }}>
-                      <Title level={4} style={{ color: '#0A0B0D', marginBottom: '0', fontSize: '18px', fontWeight: '600' }}>
-                        {info.title}
-                      </Title>
-                    </div>
-                    <div style={{ marginBottom: '24px' }}>
-                      <Text style={{ color: '#6A6E73', fontSize: '14px', lineHeight: '1.6' }}>
-                        {info.content}
-                      </Text>
-                    </div>
+              <Card
+                key={index}
+                style={{
+                  borderRadius: '12px',
+                  border: '1px solid #FFF',
+                  background: 'linear-gradient(180deg, #F7FBFF 0%, #FFF 100%)',
+                  boxShadow: '0 4px 12px 0 rgba(37, 39, 44, 0.06)',
+                  backdropFilter: 'blur(24px)'
+                }}
+                styles={{ body: { padding: '20px', display: 'flex', flexDirection: 'column', textAlign: 'left', justifyContent: 'space-between', flex: 1 } }}
+                className="about-us-card"
+              >
+                <div style={{ flex: '1 1 auto' }}>
+                  <div style={{ marginBottom: '16px' }}>
+                    <Title level={4} style={{ color: '#0A0B0D', marginBottom: '0', fontSize: '18px', fontWeight: '600' }}>
+                      {info.title}
+                    </Title>
                   </div>
-                  <div style={{ flex: '0 0 auto', alignSelf: 'flex-start' }}>
-                    <Button 
-                      type="default"
-                      style={{
-                        borderColor: '#219BF3',
-                        color: '#219BF3',
-                        background: 'transparent',
-                        borderRadius: '4px',
-                        fontSize: '14px',
-                        padding: '6px 16px',
-                        height: 'auto'
-                      }}
-                    >
-                      View details
-                    </Button>
+                  <div style={{ marginBottom: '24px' }}>
+                    <Text style={{ color: '#6A6E73', fontSize: '14px', lineHeight: '1.6' }}>
+                      {info.content}
+                    </Text>
                   </div>
-                </Card>
-              </Col>
+                </div>
+                <div style={{ flex: '0 0 auto', alignSelf: 'flex-start' }}>
+                  <Button 
+                    type="default"
+                    style={{
+                      borderColor: '#219BF3',
+                      color: '#219BF3',
+                      background: 'transparent',
+                      borderRadius: '4px',
+                      fontSize: '14px',
+                      padding: '6px 16px',
+                      height: 'auto'
+                    }}
+                  >
+                    View details
+                  </Button>
+                </div>
+              </Card>
             ))}
-          </Row>
+          </div>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section style={{ 
-        padding: '80px 32px', 
-        background: `url('/images/background.png')`,
-        backgroundSize:'1920px 200px',
-        textAlign: 'center'
-      }}>
+      <section 
+        style={{ 
+          padding: '80px 32px', 
+          background: `url('/images/background.png')`,
+          backgroundSize:'1920px 200px',
+          textAlign: 'center'
+        }}
+        className="bg-responsive"
+      >
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
           <Title level={2} style={{ color: '#0A0B0D', fontSize: '28px', marginBottom: '16px' }}>
            Register and receive a free trial channel ！

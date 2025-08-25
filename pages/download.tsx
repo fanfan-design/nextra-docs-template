@@ -39,49 +39,67 @@ const DownloadPage: React.FC = () => {
 
   return (
     <AppLayout>
-      <div style={{ 
-        padding: '80px 24px', 
-        background: `url('/images/download-page-bg.png')`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat',
-        minHeight: '100vh'
-      }}>
+      <div 
+        style={{ 
+          padding: '60px 16px', 
+          background: `url('/images/download-page-bg.png')`,
+          minHeight: '100vh'
+        }}
+        className="section-responsive bg-responsive"
+      >
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-          <div style={{ textAlign: 'center', marginBottom: '64px' }}>
-            <Title level={1} style={{ fontSize: '36px', color: '#333', marginBottom: '16px' }}>
+          <div style={{ textAlign: 'center', marginBottom: '48px' }}>
+            <Title 
+              level={1} 
+              style={{ fontSize: '32px', color: '#333', marginBottom: '16px' }}
+              className="title-mobile-large"
+            >
               Client Download
             </Title>
-            <Paragraph style={{ fontSize: '18px', color: '#666', maxWidth: '600px', margin: '0 auto' }}>
+            <Paragraph 
+              style={{ fontSize: '16px', color: '#666', maxWidth: '100%', margin: '0 auto' }}
+              className="text-mobile-body"
+            >
               Choose the client version suitable for your device and enjoy efficient and stable remote connection services
             </Paragraph>
           </div>
 
-          <Row gutter={[32, 32]} justify="center">
+          <div className="download-cards-grid">
             {downloadOptions.map((option, index) => (
-              <Col xs={24} md={8} key={index}>
-                <Card
-                  hoverable
-                  style={{
-                    textAlign: 'center',
-                    height: '320px',
-                    border: '1px solid #f0f0f0',
-                    borderRadius: '12px'
-                  }}
-                  styles={{
-                    body: { padding: '40px 24px' }
-                  }}
-                >
+              <Card
+                key={index}
+                hoverable
+                style={{
+                  textAlign: 'center',
+                  border: '1px solid #f0f0f0',
+                  borderRadius: '12px'
+                }}
+                styles={{
+                  body: { padding: '32px 20px', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }
+                }}
+                className="card-mobile-padding"
+              >
                   <div style={{ marginBottom: '24px' }}>
                     {option.icon}
                   </div>
-                  <Title level={3} style={{ marginBottom: '8px', color: '#333' }}>
+                  <Title 
+                    level={3} 
+                    style={{ marginBottom: '8px', color: '#333', fontSize: '18px' }}
+                    className="title-mobile-medium"
+                  >
                     {option.platform}
                   </Title>
-                  <Text type="secondary" style={{ display: 'block', marginBottom: '8px' }}>
+                  <Text 
+                    type="secondary" 
+                    style={{ display: 'block', marginBottom: '8px', fontSize: '13px' }}
+                    className="text-mobile-body"
+                  >
                     Version: {option.version} | Size: {option.size}
                   </Text>
-                  <Text style={{ color: '#666', fontSize: '14px', display: 'block', marginBottom: '24px' }}>
+                  <Text 
+                    style={{ color: '#666', fontSize: '13px', display: 'block', marginBottom: '20px' }}
+                    className="text-mobile-body"
+                  >
                     {option.description}
                   </Text>
                   <Button 
@@ -98,9 +116,8 @@ const DownloadPage: React.FC = () => {
                     Download Now
                   </Button>
                 </Card>
-              </Col>
             ))}
-          </Row>
+          </div>
         </div>
       </div>
     </AppLayout>

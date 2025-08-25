@@ -83,7 +83,9 @@ function MyApp({ Component, pageProps }: AppProps) {
         <title>NetCloudTunnel - Your Dedicated Remote Access Expert</title>
         <meta name="description" content="NetCloudTunnel provides professional remote access solutions, supporting various enterprise-level application scenarios and connecting to over 99% of mainstream software." />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" href="/favicon.ico" />
+        <link rel="icon" href="/images/logo.png" />
+        <link rel="apple-touch-icon" href="/images/logo.png" />
+        <link rel="shortcut icon" href="/images/logo.png" type="image/png" />
         <meta name="keywords" content="NetCloudTunnel,remote access,VPN,network penetration,remote desktop,enterprise applications" />
         <meta name="author" content="NetCloudTunnel Team" />
         

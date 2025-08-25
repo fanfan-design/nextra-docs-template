@@ -39,17 +39,17 @@ const LoginPage: React.FC = () => {
 
       </Head>
       
-      <div style={{
-        minHeight: '100vh',
-        background: `url('/images/login-background.png')`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat',
-        display: 'flex',
-        alignItems: 'stretch',
-        justifyContent: 'flex-end',
-        position: 'relative'
-      }}>
+      <div 
+        style={{
+          minHeight: '100vh',
+          background: `url('/images/login-background.png')`,
+          display: 'flex',
+          alignItems: 'stretch',
+          justifyContent: 'flex-end',
+          position: 'relative'
+        }}
+        className="login-page-container bg-responsive"
+      >
         {/* Background overlay */}
         <div style={{
           position: 'absolute',
@@ -61,29 +61,36 @@ const LoginPage: React.FC = () => {
           zIndex: 1
         }} />
         
-        {/* Right panel - 640x1080, tight to right edge with no margin */}
-        <div style={{
-          width: '640px',
-          height: '100vh',
-          background: 'rgba(255, 255, 255, 0.95)',
-          backdropFilter: 'blur(10px)',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'center',
-          alignItems: 'center',
-          zIndex: 2,
-          position: 'relative'
-        }}>
-          {/* Main content area */}
-          <div style={{
+        {/* Right panel - responsive width */}
+        <div 
+          style={{
             width: '100%',
-            maxWidth: '360px',
-            padding: '40px 32px',
-            flex: 1,
+            maxWidth: '640px',
+            height: '100vh',
+            background: 'rgba(255, 255, 255, 0.95)',
+            backdropFilter: 'blur(10px)',
             display: 'flex',
             flexDirection: 'column',
-            justifyContent: 'center'
-          }}>
+            justifyContent: 'center',
+            alignItems: 'center',
+            zIndex: 2,
+            position: 'relative'
+          }}
+          className="login-panel-responsive"
+        >
+          {/* Main content area */}
+          <div 
+            style={{
+              width: '100%',
+              maxWidth: '360px',
+              padding: '32px 24px',
+              flex: 1,
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'center'
+            }}
+            className="login-content-responsive"
+          >
             {/* Logo and title */}
             <div style={{ textAlign: 'center', marginBottom: '24px' }}>
               <div style={{
@@ -95,6 +102,7 @@ const LoginPage: React.FC = () => {
                 <img
                   src="/images/logo.png"
                   alt="NetCloudTunnel Logo"
+                  className="logo-responsive"
                   style={{
                     height: '36px',
                     width: 'auto',
@@ -102,11 +110,15 @@ const LoginPage: React.FC = () => {
                     objectFit: 'contain'
                   }}
                 />
-                <Title level={2} style={{ 
-                  margin: 0, 
-                  color: '#333',
-                  fontSize: '20px'
-                }}>
+                <Title 
+                  level={2} 
+                  style={{ 
+                    margin: 0, 
+                    color: '#333',
+                    fontSize: '18px'
+                  }}
+                  className="title-mobile-small"
+                >
                   NetCloudTunnel
                 </Title>
               </div>
@@ -118,12 +130,13 @@ const LoginPage: React.FC = () => {
                 <Text 
                   style={{ 
                     color: '#219BF3', 
-                    fontSize: '12px',
+                    fontSize: '14px',
                     fontWeight: '600',
                     cursor: 'pointer',
                     borderBottom: '2px solid #219BF3',
                     paddingBottom: '4px'
                   }}
+                  className="text-mobile-body"
                 >
                   Quick Register/Login
                 </Text>

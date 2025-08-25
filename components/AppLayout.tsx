@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
-import { Layout, Menu, Button, Typography } from 'antd';
+import { Layout, Menu, Button, Typography, Drawer } from 'antd';
 import { 
   HomeOutlined, 
   DownloadOutlined, 
   ShoppingOutlined,
-  LoginOutlined 
+  LoginOutlined,
+  MenuOutlined,
+  CloseOutlined
 } from '@ant-design/icons';
 import { useRouter } from 'next/router';
 
@@ -17,7 +19,7 @@ interface AppLayoutProps {
 
 const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
   const router = useRouter();
-  const [hoveredLink, setHoveredLink] = useState<string | null>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Navigation items
   const navigationItems = [
@@ -49,11 +51,12 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
   };
 
   const getLinkStyle = (linkId: string) => ({
-    color: hoveredLink === linkId ? '#ffffff' : '#9CA3AF',
+    color: '#6B7280',
     textDecoration: 'none',
     fontSize: '14px',
-    transition: 'color 0.3s ease',
-    cursor: 'pointer'
+    transition: 'none',
+    cursor: 'not-allowed',
+    opacity: 0.6
   });
 
   return (
@@ -64,15 +67,15 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
           background: 'rgba(255, 255, 255, 0.5)', 
           backdropFilter: 'blur(20px)',
           WebkitBackdropFilter: 'blur(20px)',
-          padding: '0 24px',
+          padding: '0 16px',
           borderBottom: '1px solid rgba(240, 240, 240, 0.3)',
-          height: '72px',
-          lineHeight: '72px',
+          height: '64px',
+          lineHeight: '64px',
           position: 'sticky',
           top: 0,
-          zIndex: 1000,
-          boxShadow: '0 2px 20px rgba(0, 0, 0, 0.1)'
+          zIndex: 1000
         }}
+        className="responsive-header"
       >
         <div style={{ 
           display: 'flex', 
@@ -80,26 +83,36 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
           justifyContent: 'space-between',
           height: '100%',
           maxWidth: '1200px',
-          margin: '0 auto'
+          margin: '0 auto',
+          padding: '0 8px'
         }}>
           {/* Logo */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <div 
+            style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}
+            onClick={() => router.push('/')}
+          >
             <img 
               src="/images/logo.png" 
               alt="NetCloudTunnel logo" 
               style={{
-                height: '36px',
+                height: '32px',
                 width: 'auto',
                 objectFit: 'contain'
               }}
+              className="logo-responsive"
             />
-            <div>
+            <div className="brand-text-container">
               <Text 
                 strong 
+                className="brand-name-responsive"
                 style={{ 
-                  fontSize: '24px', 
+                  fontSize: '20px', 
                   color: '#0A0B0D',
-                  fontWeight: '600'
+                  fontWeight: '600',
+                  lineHeight: '1',
+                  margin: '0',
+                  padding: '0',
+                  display: 'inline-block'
                 }}
               >
                 NetCloudTunnel
@@ -107,60 +120,180 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
             </div>
           </div>
 
-          {/* Navigation */}
-          <Menu
-            mode="horizontal"
-            style={{ 
-              border: 'none',
-              background: 'transparent',
-              fontSize: '16px',
-              flex: 1,
-              justifyContent: 'center'
-            }}
-            onClick={({ key }) => {
-              const item = navigationItems.find(nav => nav.key === key);
-              if (item) {
-                handleNavigation(item.href);
-              }
-            }}
-            items={navigationItems.map(item => ({
-              key: item.key,
-              label: item.label,
-            }))}
-          />
+          {/* Desktop Navigation */}
+          <div className="hidden-mobile" style={{ flex: 1, display: 'flex', justifyContent: 'center', gap: '32px' }}>
+            {navigationItems.map((item) => {
+              const isActive = router.pathname === item.href;
+              return (
+                <Button
+                  key={item.key}
+                  type="text"
+                  onClick={() => handleNavigation(item.href)}
+                  style={{
+                    fontSize: '16px',
+                    fontWeight: '500',
+                    color: isActive ? '#219BF3' : '#333',
+                    padding: '0 16px',
+                    height: '40px',
+                    border: 'none',
+                    background: 'transparent',
+                    transition: 'color 0.3s ease'
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.color = '#219BF3';
+                  }}
+                  onMouseLeave={(e) => {
+                    const isCurrentActive = router.pathname === item.href;
+                    e.currentTarget.style.color = isCurrentActive ? '#219BF3' : '#333';
+                  }}
+                >
+                  {item.label}
+                </Button>
+              );
+            })}
+          </div>
 
           {/* Right side buttons */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            {/* Desktop buttons */}
+            <div className="hidden-mobile" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+              <Button 
+                type="text"
+                onClick={() => router.push('/register')}
+                style={{
+                  color: '#219BF3',
+                  fontSize: '14px',
+                  fontWeight: '500',
+                  padding: '4px 12px'
+                }}
+              >
+                Register
+              </Button>
+              <Button 
+                type="primary"
+                onClick={() => router.push('/login')}
+                style={{
+                  background: '#219BF3',
+                  borderColor: '#219BF3',
+                  borderRadius: '6px',            
+                  fontSize: '14px',
+                  fontWeight: '500',
+                  padding: '6px 16px',
+                  height: '36px'
+                }}
+              >
+                Free Trial
+              </Button>
+            </div>
+            
+            {/* Mobile menu button */}
             <Button 
               type="text"
-              onClick={() => router.push('/register')}
+              icon={<MenuOutlined />}
+              onClick={() => setMobileMenuOpen(true)}
               style={{
                 color: '#219BF3',
-                fontSize: '16px',
-                fontWeight: '500',
-                padding: '4px 16px'
+                fontSize: '18px',
+                padding: '8px'
               }}
-            >
-              Register
-            </Button>
-            <Button 
-              type="primary"
-              onClick={() => router.push('/login')}
-              style={{
-                background: '#219BF3',
-                borderColor: '#219BF3',
-                borderRadius: '6px',            
-                fontSize: '16px',
-                fontWeight: '500',
-                padding: '8px 24px',
-                height: '60px'
-              }}
-            >
-              Free Trial
-            </Button>
+              className="block-mobile hidden-desktop"
+            />
           </div>
         </div>
       </Header>
+      
+      {/* Mobile Navigation Drawer */}
+      <Drawer
+        title={
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <img 
+              src="/images/logo.png" 
+              alt="NetCloudTunnel logo" 
+              style={{
+                height: '24px',
+                width: 'auto',
+                objectFit: 'contain'
+              }}
+            />
+            <Text strong style={{ fontSize: '16px', color: '#0A0B0D' }}>
+              NetCloudTunnel
+            </Text>
+          </div>
+        }
+        placement="right"
+        onClose={() => setMobileMenuOpen(false)}
+        open={mobileMenuOpen}
+        width={280}
+        styles={{
+          body: { padding: '20px 16px' }
+        }}
+      >
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          {/* Mobile Navigation Items */}
+          {navigationItems.map((item) => {
+            const isActive = router.pathname === item.href;
+            return (
+              <Button
+                key={item.key}
+                type="text"
+                size="large"
+                onClick={() => {
+                  handleNavigation(item.href);
+                  setMobileMenuOpen(false);
+                }}
+                style={{
+                  textAlign: 'left',
+                  justifyContent: 'flex-start',
+                  height: '44px',
+                  fontSize: '16px',
+                  color: isActive ? '#219BF3' : '#333',
+                  fontWeight: isActive ? '600' : '400',
+                  transition: 'color 0.3s ease'
+                }}
+              >
+                {item.label}
+              </Button>
+            );
+          })}
+          
+          <div style={{ borderTop: '1px solid #f0f0f0', margin: '16px 0' }} />
+          
+          {/* Mobile Auth Buttons */}
+          <Button 
+            type="default"
+            size="large"
+            onClick={() => {
+              router.push('/register');
+              setMobileMenuOpen(false);
+            }}
+            style={{
+              borderColor: '#219BF3',
+              color: '#219BF3',
+              height: '44px',
+              fontSize: '16px'
+            }}
+          >
+            Register
+          </Button>
+          
+          <Button 
+            type="primary"
+            size="large"
+            onClick={() => {
+              router.push('/login');
+              setMobileMenuOpen(false);
+            }}
+            style={{
+              background: '#219BF3',
+              borderColor: '#219BF3',
+              height: '44px',
+              fontSize: '16px'
+            }}
+          >
+            Free Trial
+          </Button>
+        </div>
+      </Drawer>
 
       {/* Content */}
       <Content style={{ background: '#F9FAFB' }}>
@@ -179,23 +312,25 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
           margin: '0 auto',
           padding: '0 24px'
         }}>
-          {/* Top service icons section - Left Right Layout */}
+          {/* Top service icons section - Responsive Layout */}
           <div style={{ 
-            padding: '48px 0 32px 0',
+            padding: '32px 0 24px 0',
             borderBottom: '1px solid rgba(255, 255, 255, 0.1)'
           }}>
             <div style={{ 
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              gap: '24px',
-              flexWrap: 'wrap'
-            }}>
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+              gap: '20px',
+              alignItems: 'center'
+            }}
+            className="footer-services-grid"
+            >
               {/* VIP Service */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flex: 1, minWidth: '200px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                 <img 
                   src="/images/vip-service.png" 
                   alt="VIP Service" 
+                  className="icon-responsive"
                   style={{ width: '32px', height: '32px' }}
                 />
                 <div>
@@ -209,10 +344,11 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
               </div>
 
               {/* Free Trial */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flex: 1, minWidth: '200px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                 <img 
                   src="/images/free-use.png" 
                   alt="Free Trial" 
+                  className="icon-responsive"
                   style={{ width: '32px', height: '32px' }}
                 />
                 <div>
@@ -226,10 +362,11 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
               </div>
 
               {/* Feedback & Support */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flex: 1, minWidth: '200px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                 <img 
                   src="/images/feedback.png" 
                   alt="Feedback & Support" 
+                  className="icon-responsive"
                   style={{ width: '32px', height: '32px' }}
                 />
                 <div>
@@ -243,10 +380,11 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
               </div>
 
               {/* Multi-Channel Support */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flex: 1, minWidth: '200px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                 <img 
                   src="/images/multi-channel.png" 
                   alt="Multi-Channel Support" 
+                  className="icon-responsive"
                   style={{ width: '32px', height: '32px' }}
                 />
                 <div>
@@ -262,30 +400,33 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
           </div>
 
           {/* Main footer content */}
-          <div style={{ 
-            padding: '40px 0',
-            display: 'grid',
-            gridTemplateColumns: 'repeat(5, 1fr)',
-            gap: '32px'
-          }}>
+          <div 
+            style={{ 
+              padding: '32px 0',
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+              gap: '24px'
+            }}
+            className="footer-main-grid"
+          >
             {/* Column 1 - Company Info */}
-            <div>
-              <h3 style={{ color: '#fff', margin: '0 0 24px 0', fontSize: '18px', fontWeight: '600' }}>
+            <div style={{ gridColumn: 'span 1' }}>
+              <h3 style={{ color: '#fff', margin: '0 0 20px 0', fontSize: '16px', fontWeight: '600' }}>
                 NetCloudTunnel
               </h3>
               <div style={{ marginBottom: '16px' }}>
-                <p style={{ color: '#9CA3AF', margin: '0 0 8px 0', fontSize: '14px' }}>
+                <p style={{ color: '#9CA3AF', margin: '0 0 6px 0', fontSize: '13px' }}>
                   Company Address:
                 </p>
-                <p style={{ color: '#9CA3AF', margin: '0', fontSize: '14px', lineHeight: '1.5' }}>
-                  14th Floor, West Block, Skyworth Semiconductor Design Building, No. 18 Gaoxin South 4th Road, Nanshan District, Shenzhen, Guangdong Province
+                <p style={{ color: '#9CA3AF', margin: '0', fontSize: '12px', lineHeight: '1.4' }}>
+                  
                 </p>
               </div>
               <div>
-                <p style={{ color: '#9CA3AF', margin: '0 0 8px 0', fontSize: '14px' }}>
+                <p style={{ color: '#9CA3AF', margin: '0 0 6px 0', fontSize: '13px' }}>
                   Contact Phone:
                 </p>
-                <p style={{ color: '#fff', margin: '0', fontSize: '14px', fontWeight: '500' }}>
+                <p style={{ color: '#fff', margin: '0', fontSize: '13px', fontWeight: '500' }}>
                   400-028-1024
                 </p>
               </div>
@@ -293,163 +434,102 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
 
             {/* Column 2 - Products */}
             <div>
-              <h4 style={{ color: '#fff', margin: '0 0 24px 0', fontSize: '16px', fontWeight: '600' }}>
+              <h4 style={{ color: '#fff', margin: '0 0 20px 0', fontSize: '15px', fontWeight: '600' }}>
                 Products & Services
               </h4>
               <ul style={{ listStyle: 'none', padding: '0', margin: '0' }}>
                 <li style={{ marginBottom: '12px' }}>
-                  <a 
-                    href="#" 
-                    style={getLinkStyle('network-penetration')}
-                    onMouseEnter={() => setHoveredLink('network-penetration')}
-                    onMouseLeave={() => setHoveredLink(null)}
-                  >
+                  <span style={getLinkStyle('network-penetration')}>
                     Network Penetration
-                  </a>
+                  </span>
                 </li>
                 <li style={{ marginBottom: '12px' }}>
-                  <a 
-                    href="#" 
-                    style={getLinkStyle('remote-access')}
-                    onMouseEnter={() => setHoveredLink('remote-access')}
-                    onMouseLeave={() => setHoveredLink(null)}
-                  >
+                  <span style={getLinkStyle('remote-access')}>
                     Remote Access
-                  </a>
+                  </span>
                 </li>
                 <li style={{ marginBottom: '12px' }}>
-                  <a 
-                    href="#" 
-                    style={getLinkStyle('smart-routing')}
-                    onMouseEnter={() => setHoveredLink('smart-routing')}
-                    onMouseLeave={() => setHoveredLink(null)}
-                  >
+                  <span style={getLinkStyle('smart-routing')}>
                     Smart Routing
-                  </a>
+                  </span>
                 </li>
                 <li style={{ marginBottom: '12px' }}>
-                  <a 
-                    href="#" 
-                    style={getLinkStyle('enterprise-solutions')}
-                    onMouseEnter={() => setHoveredLink('enterprise-solutions')}
-                    onMouseLeave={() => setHoveredLink(null)}
-                  >
+                  <span style={getLinkStyle('enterprise-solutions')}>
                     Enterprise Solutions
-                  </a>
+                  </span>
                 </li>
               </ul>
             </div>
 
             {/* Column 3 - Support */}
             <div>
-              <h4 style={{ color: '#fff', margin: '0 0 24px 0', fontSize: '16px', fontWeight: '600' }}>
+              <h4 style={{ color: '#fff', margin: '0 0 20px 0', fontSize: '15px', fontWeight: '600' }}>
                 Technical Support
               </h4>
               <ul style={{ listStyle: 'none', padding: '0', margin: '0' }}>
                 <li style={{ marginBottom: '12px' }}>
-                  <a 
-                    href="#" 
-                    style={getLinkStyle('user-guide')}
-                    onMouseEnter={() => setHoveredLink('user-guide')}
-                    onMouseLeave={() => setHoveredLink(null)}
-                  >
+                  <span style={getLinkStyle('user-guide')}>
                     User Guide
-                  </a>
+                  </span>
                 </li>
                 <li style={{ marginBottom: '12px' }}>
-                  <a 
-                    href="#" 
-                    onClick={(e) => { e.preventDefault(); handleFAQClick(); }}
-                    style={getLinkStyle('faq')}
-                    onMouseEnter={() => setHoveredLink('faq')}
-                    onMouseLeave={() => setHoveredLink(null)}
-                  >
+                  <span style={getLinkStyle('faq')}>
                     FAQ
-                  </a>
+                  </span>
                 </li>
                 <li style={{ marginBottom: '12px' }}>
-                  <a 
-                    href="#" 
-                    style={getLinkStyle('documentation')}
-                    onMouseEnter={() => setHoveredLink('documentation')}
-                    onMouseLeave={() => setHoveredLink(null)}
-                  >
+                  <span style={getLinkStyle('documentation')}>
                     Documentation
-                  </a>
+                  </span>
                 </li>
                 <li style={{ marginBottom: '12px' }}>
-                  <a 
-                    href="#" 
-                    style={getLinkStyle('contact-support')}
-                    onMouseEnter={() => setHoveredLink('contact-support')}
-                    onMouseLeave={() => setHoveredLink(null)}
-                  >
+                  <span style={getLinkStyle('contact-support')}>
                     Contact Support
-                  </a>
+                  </span>
                 </li>
               </ul>
             </div>
 
             {/* Column 4 - Company */}
             <div>
-              <h4 style={{ color: '#fff', margin: '0 0 24px 0', fontSize: '16px', fontWeight: '600' }}>
+              <h4 style={{ color: '#fff', margin: '0 0 20px 0', fontSize: '15px', fontWeight: '600' }}>
                 About Us
               </h4>
               <ul style={{ listStyle: 'none', padding: '0', margin: '0' }}>
                 <li style={{ marginBottom: '12px' }}>
-                  <a 
-                    href="#" 
-                    style={getLinkStyle('company-profile')}
-                    onMouseEnter={() => setHoveredLink('company-profile')}
-                    onMouseLeave={() => setHoveredLink(null)}
-                  >
+                  <span style={getLinkStyle('company-profile')}>
                     Company Profile
-                  </a>
+                  </span>
                 </li>
                 <li style={{ marginBottom: '12px' }}>
-                  <a 
-                    href="#" 
-                    style={getLinkStyle('news-updates')}
-                    onMouseEnter={() => setHoveredLink('news-updates')}
-                    onMouseLeave={() => setHoveredLink(null)}
-                  >
+                  <span style={getLinkStyle('news-updates')}>
                     News & Updates
-                  </a>
+                  </span>
                 </li>
                 <li style={{ marginBottom: '12px' }}>
-                  <a 
-                    href="#" 
-                    style={getLinkStyle('careers')}
-                    onMouseEnter={() => setHoveredLink('careers')}
-                    onMouseLeave={() => setHoveredLink(null)}
-                  >
+                  <span style={getLinkStyle('careers')}>
                     Careers
-                  </a>
+                  </span>
                 </li>
                 <li style={{ marginBottom: '12px' }}>
-                  <a 
-                    href="#" 
-                    style={getLinkStyle('partners')}
-                    onMouseEnter={() => setHoveredLink('partners')}
-                    onMouseLeave={() => setHoveredLink(null)}
-                  >
+                  <span style={getLinkStyle('partners')}>
                     Partners
-                  </a>
+                  </span>
                 </li>
               </ul>
             </div>
 
             {/* Column 5 - QR Codes */}
-            <div>
-              <h4 style={{ color: '#fff', margin: '0 0 24px 0', fontSize: '16px', fontWeight: '600' }}>
+            <div className="footer-qr-section">
+              <h4 style={{ color: '#fff', margin: '0 0 20px 0', fontSize: '15px', fontWeight: '600' }}>
                 Follow Us
               </h4>
-              <div style={{ marginBottom: '24px' }}>
+              <div style={{ marginBottom: '20px' }}>
                 <div style={{ 
-                  width: '80px', 
-                  height: '80px', 
+                  width: '70px', 
+                  height: '70px', 
                   background: '#fff',
-                  marginBottom: '8px',
+                  marginBottom: '6px',
                   borderRadius: '4px',
                   display: 'flex',
                   alignItems: 'center',
@@ -459,6 +539,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
                   <img 
                     src="/images/qr-code.png" 
                     alt="WeChat QR Code" 
+                    className="qr-responsive"
                     style={{ 
                       width: '100%', 
                       height: '100%', 
@@ -472,10 +553,10 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
               </div>
               <div>
                 <div style={{ 
-                  width: '80px', 
-                  height: '80px', 
+                  width: '70px', 
+                  height: '70px', 
                   background: '#fff',
-                  marginBottom: '8px',
+                  marginBottom: '6px',
                   borderRadius: '4px',
                   display: 'flex',
                   alignItems: 'center',
@@ -485,6 +566,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
                   <img 
                     src="/images/qr-code.png" 
                     alt="Mobile App QR Code" 
+                    className="qr-responsive"
                     style={{ 
                       width: '100%', 
                       height: '100%', 
@@ -510,38 +592,18 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
             gap: '16px'
           }}>
             <div style={{ display: 'flex', gap: '24px', flexWrap: 'wrap' }}>
-              <a 
-                href="#" 
-                style={getLinkStyle('privacy-policy')}
-                onMouseEnter={() => setHoveredLink('privacy-policy')}
-                onMouseLeave={() => setHoveredLink(null)}
-              >
+              <span style={getLinkStyle('privacy-policy')}>
                 Privacy Policy
-              </a>
-              <a 
-                href="#" 
-                style={getLinkStyle('terms-service')}
-                onMouseEnter={() => setHoveredLink('terms-service')}
-                onMouseLeave={() => setHoveredLink(null)}
-              >
+              </span>
+              <span style={getLinkStyle('terms-service')}>
                 Terms of Service
-              </a>
-              <a 
-                href="#" 
-                style={getLinkStyle('disclaimer')}
-                onMouseEnter={() => setHoveredLink('disclaimer')}
-                onMouseLeave={() => setHoveredLink(null)}
-              >
+              </span>
+              <span style={getLinkStyle('disclaimer')}>
                 Disclaimer
-              </a>
-              <a 
-                href="#" 
-                style={getLinkStyle('sitemap')}
-                onMouseEnter={() => setHoveredLink('sitemap')}
-                onMouseLeave={() => setHoveredLink(null)}
-              >
+              </span>
+              <span style={getLinkStyle('sitemap')}>
                 Sitemap
-              </a>
+              </span>
             </div>
             <p style={{ color: '#9CA3AF', margin: '0', fontSize: '14px' }}>
               © 2024 NetCloudTunnel. All Rights Reserved | ICP License: xxxxxxxx
