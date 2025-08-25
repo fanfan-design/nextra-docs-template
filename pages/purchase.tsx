@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Row, Col, Card, Button, Typography, Space, Tag } from 'antd';
 import { CheckOutlined } from '@ant-design/icons';
 import AppLayout from '../components/AppLayout';
@@ -6,6 +6,17 @@ import AppLayout from '../components/AppLayout';
 const { Title, Text, Paragraph } = Typography;
 
 const PurchasePage: React.FC = () => {
+  useEffect(() => {
+    // Scroll to FAQ section if hash is present
+    if (window.location.hash === '#faq') {
+      setTimeout(() => {
+        const faqElement = document.getElementById('faq');
+        if (faqElement) {
+          faqElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 100);
+    }
+  }, []);
   const pricingPlans = [
     {
       id: 'basic',
@@ -389,7 +400,7 @@ const PurchasePage: React.FC = () => {
           </div>
 
           {/* FAQ Section */}
-          <div style={{ 
+          <div id="faq" style={{ 
             background: '#fff', 
             borderRadius: '16px', 
             padding: '40px',

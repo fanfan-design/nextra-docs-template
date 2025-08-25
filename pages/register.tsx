@@ -14,14 +14,14 @@ const RegisterPage: React.FC = () => {
   const handleRegister = async (values: any) => {
     setLoading(true);
     try {
-      // 模拟注册API调用
+      // Simulate registration API call
       await new Promise(resolve => setTimeout(resolve, 1000));
       
-      message.success('注册成功！');
-      // 注册成功后跳转到登录页
+      message.success('Registration successful!');
+      // Redirect to login page after successful registration
       router.push('/login');
     } catch (error) {
-      message.error('注册失败，请重试');
+      message.error('Registration failed, please try again');
     } finally {
       setLoading(false);
     }
@@ -34,13 +34,13 @@ const RegisterPage: React.FC = () => {
   return (
     <>
       <Head>
-        <title>用户注册 - 网云穿</title>
-        <meta name="description" content="网云穿用户注册页面" />
+        <title>User Registration - NetCloudTunnel</title>
+        <meta name="description" content="NetCloudTunnel user registration page" />
       </Head>
       
       <div style={{
         minHeight: '100vh',
-        background: `url('/images/register-bg.png')`,
+        background: `url('/images/login-background.png')`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat',
@@ -49,7 +49,7 @@ const RegisterPage: React.FC = () => {
         justifyContent: 'flex-end',
         position: 'relative'
       }}>
-        {/* 背景遮罩层 */}
+        {/* Background overlay */}
         <div style={{
           position: 'absolute',
           top: 0,
@@ -60,7 +60,7 @@ const RegisterPage: React.FC = () => {
           zIndex: 1
         }} />
         
-        {/* 右侧面板 - 640x1080，紧贴右边无边距 */}
+        {/* Right panel - 640x1080, tight to right edge with no margin */}
         <div style={{
           width: '640px',
           height: '100vh',
@@ -73,7 +73,7 @@ const RegisterPage: React.FC = () => {
           zIndex: 2,
           position: 'relative'
         }}>
-          {/* 主要内容区域 */}
+          {/* Main content area */}
           <div style={{
             width: '100%',
             maxWidth: '360px',
@@ -83,7 +83,7 @@ const RegisterPage: React.FC = () => {
             flexDirection: 'column',
             justifyContent: 'center'
           }}>
-            {/* Logo和标题 */}
+            {/* Logo and title */}
             <div style={{ textAlign: 'center', marginBottom: '32px' }}>
               <div style={{
                 display: 'flex',
@@ -91,32 +91,27 @@ const RegisterPage: React.FC = () => {
                 justifyContent: 'center',
                 marginBottom: '12px'
               }}>
-                <div style={{
-                  width: '32px',
-                  height: '32px',
-                  background: 'linear-gradient(135deg, #219BF3 0%, #1890ff 100%)',
-                  borderRadius: '8px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: '#fff',
-                  fontSize: '16px',
-                  fontWeight: 'bold',
-                  marginRight: '12px'
-                }}>
-                  W
-                </div>
+                <img
+                  src="/images/logo.png"
+                  alt="NetCloudTunnel Logo"
+                  style={{
+                    height: '36px',
+                    width: 'auto',
+                    marginRight: '12px',
+                    objectFit: 'contain'
+                  }}
+                />
                 <Title level={2} style={{ 
                   margin: 0, 
                   color: '#333',
                   fontSize: '20px'
                 }}>
-                  网云穿
+                  NetCloudTunnel
                 </Title>
               </div>
             </div>
 
-            {/* 表单选项卡 */}
+            {/* Form tabs */}
             <div style={{ marginBottom: '32px', textAlign: 'center' }}>
               <Space size="middle">
                 <Text 
@@ -129,7 +124,7 @@ const RegisterPage: React.FC = () => {
                     paddingBottom: '4px'
                   }}
                 >
-                  用户注册
+                  User Registration
                 </Text>
                 <Text 
                   style={{ 
@@ -139,12 +134,12 @@ const RegisterPage: React.FC = () => {
                   }}
                   onClick={handleBackToLogin}
                 >
-                  返回登录
+                  Back to Login
                 </Text>
               </Space>
             </div>
 
-            {/* 注册表单 */}
+            {/* Registration form */}
             <Form
               form={form}
               onFinish={handleRegister}
@@ -152,13 +147,13 @@ const RegisterPage: React.FC = () => {
               size="large"
             >
               <Form.Item
-                label="用户名"
+                label="Username"
                 name="username"
-                rules={[{ required: true, message: '请输入用户名' }]}
+                rules={[{ required: true, message: 'Please enter username' }]}
               >
                 <Input
                   prefix={<UserOutlined style={{ color: '#bfbfbf' }} />}
-                  placeholder="请输入用户名"
+                  placeholder="Please enter your username"
                   style={{
                     height: '40px',
                     borderRadius: '6px',
@@ -168,16 +163,16 @@ const RegisterPage: React.FC = () => {
               </Form.Item>
 
               <Form.Item
-                label="邮箱"
+                label="Email"
                 name="email"
                 rules={[
-                  { required: true, message: '请输入邮箱' },
-                  { type: 'email', message: '请输入正确的邮箱格式' }
+                  { required: true, message: 'Please enter email address' },
+                  { type: 'email', message: 'Please enter a valid email format' }
                 ]}
               >
                 <Input
                   prefix={<MailOutlined style={{ color: '#bfbfbf' }} />}
-                  placeholder="请输入邮箱地址"
+                  placeholder="Please enter your email address"
                   style={{
                     height: '40px',
                     borderRadius: '6px',
@@ -187,13 +182,13 @@ const RegisterPage: React.FC = () => {
               </Form.Item>
 
               <Form.Item
-                label="手机号"
+                label="Phone"
                 name="phone"
-                rules={[{ required: true, message: '请输入手机号' }]}
+                rules={[{ required: true, message: 'Please enter phone number' }]}
               >
                 <Input
                   prefix={<PhoneOutlined style={{ color: '#bfbfbf' }} />}
-                  placeholder="请输入手机号码"
+                  placeholder="Please enter your phone number"
                   style={{
                     height: '40px',
                     borderRadius: '6px',
@@ -203,16 +198,16 @@ const RegisterPage: React.FC = () => {
               </Form.Item>
 
               <Form.Item
-                label="密码"
+                label="Password"
                 name="password"
                 rules={[
-                  { required: true, message: '请输入密码' },
-                  { min: 6, message: '密码至少6位' }
+                  { required: true, message: 'Please enter password' },
+                  { min: 6, message: 'Password must be at least 6 characters' }
                 ]}
               >
                 <Input.Password
                   prefix={<LockOutlined style={{ color: '#bfbfbf' }} />}
-                  placeholder="请设置登录密码"
+                  placeholder="Please set your login password"
                   style={{
                     height: '40px',
                     borderRadius: '6px',
@@ -222,24 +217,24 @@ const RegisterPage: React.FC = () => {
               </Form.Item>
 
               <Form.Item
-                label="确认密码"
+                label="Confirm Password"
                 name="confirmPassword"
                 dependencies={['password']}
                 rules={[
-                  { required: true, message: '请确认密码' },
+                  { required: true, message: 'Please confirm password' },
                   ({ getFieldValue }) => ({
                     validator(_, value) {
                       if (!value || getFieldValue('password') === value) {
                         return Promise.resolve();
                       }
-                      return Promise.reject(new Error('两次输入的密码不一致'));
+                      return Promise.reject(new Error('The two passwords do not match'));
                     },
                   }),
                 ]}
               >
                 <Input.Password
                   prefix={<LockOutlined style={{ color: '#bfbfbf' }} />}
-                  placeholder="请确认登录密码"
+                  placeholder="Please confirm your login password"
                   style={{
                     height: '40px',
                     borderRadius: '6px',
@@ -263,25 +258,25 @@ const RegisterPage: React.FC = () => {
                     borderRadius: '6px'
                   }}
                 >
-                  注册
+                  Register
                 </Button>
               </Form.Item>
 
-              {/* 协议提示 */}
+              {/* Agreement notice */}
               <div style={{ textAlign: 'center', marginTop: '24px' }}>
                 <Text style={{ 
                   color: '#999', 
                   fontSize: '10px',
                   lineHeight: '1.5'
                 }}>
-                  注册即代表同意
-                  <Link style={{ color: '#219BF3' }}>《网云穿用户协议》</Link>
+                  By registering, you agree to the
+                  <Link style={{ color: '#219BF3' }}> NetCloudTunnel User Agreement</Link>
                 </Text>
               </div>
             </Form>
           </div>
 
-          {/* 底部法律声明 - 固定在面板底部，14px字体，不换行 */}
+          {/* Footer legal notice - Fixed at panel bottom, 14px font, no line break */}
           <div style={{
             width: '100%',
             textAlign: 'center',
@@ -295,11 +290,11 @@ const RegisterPage: React.FC = () => {
               textOverflow: 'ellipsis',
               padding: '0 20px'
             }}>
-              <Link style={{ color: '#999', marginRight: '16px' }}>法律声明</Link>
-              <Link style={{ color: '#999', marginRight: '16px' }}>隐私权保护声明</Link>
-              <Link style={{ color: '#999', marginRight: '16px' }}>可能发生的隐性收费</Link>
-              <Link style={{ color: '#999', marginRight: '16px' }}>用户协议</Link>
-              <Link style={{ color: '#999' }}>账号申诉</Link>
+              <Link style={{ color: '#fff', marginRight: '16px' }}>Legal Notice</Link>
+              <Link style={{ color: '#fff', marginRight: '16px' }}>Privacy Protection Statement</Link>
+              <Link style={{ color: '#fff', marginRight: '16px' }}>Possible Hidden Charges</Link>
+              <Link style={{ color: '#fff', marginRight: '16px' }}>User Agreement</Link>
+              <Link style={{ color: '#fff' }}>Account Appeals</Link>
             </div>
           </div>
         </div>

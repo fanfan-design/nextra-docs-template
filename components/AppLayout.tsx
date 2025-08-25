@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Layout, Menu, Button, Typography } from 'antd';
 import { 
   HomeOutlined, 
@@ -17,6 +17,7 @@ interface AppLayoutProps {
 
 const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
   const router = useRouter();
+  const [hoveredLink, setHoveredLink] = useState<string | null>(null);
 
   // Navigation items
   const navigationItems = [
@@ -43,20 +44,34 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
     router.push(href);
   };
 
+  const handleFAQClick = () => {
+    router.push('/purchase#faq');
+  };
+
+  const getLinkStyle = (linkId: string) => ({
+    color: hoveredLink === linkId ? '#ffffff' : '#9CA3AF',
+    textDecoration: 'none',
+    fontSize: '14px',
+    transition: 'color 0.3s ease',
+    cursor: 'pointer'
+  });
+
   return (
     <Layout style={{ minHeight: '100vh', background: '#F9FAFB' }}>
       {/* Header */}
       <Header 
         style={{ 
-          background: '#fff', 
+          background: 'rgba(255, 255, 255, 0.5)', 
+          backdropFilter: 'blur(20px)',
+          WebkitBackdropFilter: 'blur(20px)',
           padding: '0 24px',
-          borderBottom: '1px solid #f0f0f0',
+          borderBottom: '1px solid rgba(240, 240, 240, 0.3)',
           height: '72px',
           lineHeight: '72px',
           position: 'sticky',
           top: 0,
           zIndex: 1000,
-          boxShadow: '0 2px 8px rgba(0, 0, 0, 0.06)'
+          boxShadow: '0 2px 20px rgba(0, 0, 0, 0.1)'
         }}
       >
         <div style={{ 
@@ -130,7 +145,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
             </Button>
             <Button 
               type="primary"
-              onClick={() => router.push('/trial')}
+              onClick={() => router.push('/login')}
               style={{
                 background: '#219BF3',
                 borderColor: '#219BF3',
@@ -283,22 +298,42 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
               </h4>
               <ul style={{ listStyle: 'none', padding: '0', margin: '0' }}>
                 <li style={{ marginBottom: '12px' }}>
-                  <a href="#" style={{ color: '#9CA3AF', textDecoration: 'none', fontSize: '14px' }}>
+                  <a 
+                    href="#" 
+                    style={getLinkStyle('network-penetration')}
+                    onMouseEnter={() => setHoveredLink('network-penetration')}
+                    onMouseLeave={() => setHoveredLink(null)}
+                  >
                     Network Penetration
                   </a>
                 </li>
                 <li style={{ marginBottom: '12px' }}>
-                  <a href="#" style={{ color: '#9CA3AF', textDecoration: 'none', fontSize: '14px' }}>
+                  <a 
+                    href="#" 
+                    style={getLinkStyle('remote-access')}
+                    onMouseEnter={() => setHoveredLink('remote-access')}
+                    onMouseLeave={() => setHoveredLink(null)}
+                  >
                     Remote Access
                   </a>
                 </li>
                 <li style={{ marginBottom: '12px' }}>
-                  <a href="#" style={{ color: '#9CA3AF', textDecoration: 'none', fontSize: '14px' }}>
+                  <a 
+                    href="#" 
+                    style={getLinkStyle('smart-routing')}
+                    onMouseEnter={() => setHoveredLink('smart-routing')}
+                    onMouseLeave={() => setHoveredLink(null)}
+                  >
                     Smart Routing
                   </a>
                 </li>
                 <li style={{ marginBottom: '12px' }}>
-                  <a href="#" style={{ color: '#9CA3AF', textDecoration: 'none', fontSize: '14px' }}>
+                  <a 
+                    href="#" 
+                    style={getLinkStyle('enterprise-solutions')}
+                    onMouseEnter={() => setHoveredLink('enterprise-solutions')}
+                    onMouseLeave={() => setHoveredLink(null)}
+                  >
                     Enterprise Solutions
                   </a>
                 </li>
@@ -312,22 +347,43 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
               </h4>
               <ul style={{ listStyle: 'none', padding: '0', margin: '0' }}>
                 <li style={{ marginBottom: '12px' }}>
-                  <a href="#" style={{ color: '#9CA3AF', textDecoration: 'none', fontSize: '14px' }}>
+                  <a 
+                    href="#" 
+                    style={getLinkStyle('user-guide')}
+                    onMouseEnter={() => setHoveredLink('user-guide')}
+                    onMouseLeave={() => setHoveredLink(null)}
+                  >
                     User Guide
                   </a>
                 </li>
                 <li style={{ marginBottom: '12px' }}>
-                  <a href="#" style={{ color: '#9CA3AF', textDecoration: 'none', fontSize: '14px' }}>
+                  <a 
+                    href="#" 
+                    onClick={(e) => { e.preventDefault(); handleFAQClick(); }}
+                    style={getLinkStyle('faq')}
+                    onMouseEnter={() => setHoveredLink('faq')}
+                    onMouseLeave={() => setHoveredLink(null)}
+                  >
                     FAQ
                   </a>
                 </li>
                 <li style={{ marginBottom: '12px' }}>
-                  <a href="#" style={{ color: '#9CA3AF', textDecoration: 'none', fontSize: '14px' }}>
+                  <a 
+                    href="#" 
+                    style={getLinkStyle('documentation')}
+                    onMouseEnter={() => setHoveredLink('documentation')}
+                    onMouseLeave={() => setHoveredLink(null)}
+                  >
                     Documentation
                   </a>
                 </li>
                 <li style={{ marginBottom: '12px' }}>
-                  <a href="#" style={{ color: '#9CA3AF', textDecoration: 'none', fontSize: '14px' }}>
+                  <a 
+                    href="#" 
+                    style={getLinkStyle('contact-support')}
+                    onMouseEnter={() => setHoveredLink('contact-support')}
+                    onMouseLeave={() => setHoveredLink(null)}
+                  >
                     Contact Support
                   </a>
                 </li>
@@ -341,22 +397,42 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
               </h4>
               <ul style={{ listStyle: 'none', padding: '0', margin: '0' }}>
                 <li style={{ marginBottom: '12px' }}>
-                  <a href="#" style={{ color: '#9CA3AF', textDecoration: 'none', fontSize: '14px' }}>
+                  <a 
+                    href="#" 
+                    style={getLinkStyle('company-profile')}
+                    onMouseEnter={() => setHoveredLink('company-profile')}
+                    onMouseLeave={() => setHoveredLink(null)}
+                  >
                     Company Profile
                   </a>
                 </li>
                 <li style={{ marginBottom: '12px' }}>
-                  <a href="#" style={{ color: '#9CA3AF', textDecoration: 'none', fontSize: '14px' }}>
+                  <a 
+                    href="#" 
+                    style={getLinkStyle('news-updates')}
+                    onMouseEnter={() => setHoveredLink('news-updates')}
+                    onMouseLeave={() => setHoveredLink(null)}
+                  >
                     News & Updates
                   </a>
                 </li>
                 <li style={{ marginBottom: '12px' }}>
-                  <a href="#" style={{ color: '#9CA3AF', textDecoration: 'none', fontSize: '14px' }}>
+                  <a 
+                    href="#" 
+                    style={getLinkStyle('careers')}
+                    onMouseEnter={() => setHoveredLink('careers')}
+                    onMouseLeave={() => setHoveredLink(null)}
+                  >
                     Careers
                   </a>
                 </li>
                 <li style={{ marginBottom: '12px' }}>
-                  <a href="#" style={{ color: '#9CA3AF', textDecoration: 'none', fontSize: '14px' }}>
+                  <a 
+                    href="#" 
+                    style={getLinkStyle('partners')}
+                    onMouseEnter={() => setHoveredLink('partners')}
+                    onMouseLeave={() => setHoveredLink(null)}
+                  >
                     Partners
                   </a>
                 </li>
@@ -377,9 +453,18 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
                   borderRadius: '4px',
                   display: 'flex',
                   alignItems: 'center',
-                  justifyContent: 'center'
+                  justifyContent: 'center',
+                  padding: '4px'
                 }}>
-                  <span style={{ fontSize: '12px', color: '#666' }}>WeChat</span>
+                  <img 
+                    src="/images/qr-code.png" 
+                    alt="WeChat QR Code" 
+                    style={{ 
+                      width: '100%', 
+                      height: '100%', 
+                      objectFit: 'contain'
+                    }} 
+                  />
                 </div>
                 <p style={{ color: '#9CA3AF', margin: '0', fontSize: '12px' }}>
                   WeChat Official
@@ -394,9 +479,18 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
                   borderRadius: '4px',
                   display: 'flex',
                   alignItems: 'center',
-                  justifyContent: 'center'
+                  justifyContent: 'center',
+                  padding: '4px'
                 }}>
-                  <span style={{ fontSize: '12px', color: '#666' }}>APP</span>
+                  <img 
+                    src="/images/qr-code.png" 
+                    alt="Mobile App QR Code" 
+                    style={{ 
+                      width: '100%', 
+                      height: '100%', 
+                      objectFit: 'contain'
+                    }} 
+                  />
                 </div>
                 <p style={{ color: '#9CA3AF', margin: '0', fontSize: '12px' }}>
                   Mobile App
@@ -416,16 +510,36 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
             gap: '16px'
           }}>
             <div style={{ display: 'flex', gap: '24px', flexWrap: 'wrap' }}>
-              <a href="#" style={{ color: '#9CA3AF', textDecoration: 'none', fontSize: '14px' }}>
+              <a 
+                href="#" 
+                style={getLinkStyle('privacy-policy')}
+                onMouseEnter={() => setHoveredLink('privacy-policy')}
+                onMouseLeave={() => setHoveredLink(null)}
+              >
                 Privacy Policy
               </a>
-              <a href="#" style={{ color: '#9CA3AF', textDecoration: 'none', fontSize: '14px' }}>
+              <a 
+                href="#" 
+                style={getLinkStyle('terms-service')}
+                onMouseEnter={() => setHoveredLink('terms-service')}
+                onMouseLeave={() => setHoveredLink(null)}
+              >
                 Terms of Service
               </a>
-              <a href="#" style={{ color: '#9CA3AF', textDecoration: 'none', fontSize: '14px' }}>
+              <a 
+                href="#" 
+                style={getLinkStyle('disclaimer')}
+                onMouseEnter={() => setHoveredLink('disclaimer')}
+                onMouseLeave={() => setHoveredLink(null)}
+              >
                 Disclaimer
               </a>
-              <a href="#" style={{ color: '#9CA3AF', textDecoration: 'none', fontSize: '14px' }}>
+              <a 
+                href="#" 
+                style={getLinkStyle('sitemap')}
+                onMouseEnter={() => setHoveredLink('sitemap')}
+                onMouseLeave={() => setHoveredLink(null)}
+              >
                 Sitemap
               </a>
             </div>

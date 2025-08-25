@@ -111,7 +111,7 @@ const HomePage: React.FC = () => {
         <div style={{
           maxWidth: '1200px',
           margin: '0 auto',
-          padding: '80px 24px',
+          padding: '80px 0px',
           width: '100%',
           zIndex: 2,
           position: 'relative'
@@ -527,19 +527,21 @@ const HomePage: React.FC = () => {
                     display: 'flex',
                     flexDirection: 'column'
                   }}
-                  styles={{ body: { padding: '20px', display: 'flex', flexDirection: 'column', textAlign: 'left', height: '100%' } }}
+                  styles={{ body: { padding: '20px', display: 'flex', flexDirection: 'column', textAlign: 'left', height: '100%', justifyContent: 'space-between' } }}
                 >
-                  <div style={{ marginBottom: '16px' }}>
-                    <Title level={4} style={{ color: '#0A0B0D', marginBottom: '0', fontSize: '18px', fontWeight: '600' }}>
-                      {info.title}
-                    </Title>
+                  <div style={{ flex: '0 0 auto' }}>
+                    <div style={{ marginBottom: '16px' }}>
+                      <Title level={4} style={{ color: '#0A0B0D', marginBottom: '0', fontSize: '18px', fontWeight: '600' }}>
+                        {info.title}
+                      </Title>
+                    </div>
+                    <div style={{ marginBottom: '24px' }}>
+                      <Text style={{ color: '#6A6E73', fontSize: '14px', lineHeight: '1.6' }}>
+                        {info.content}
+                      </Text>
+                    </div>
                   </div>
-                  <div style={{ flex: 1, marginBottom: '24px' }}>
-                    <Text style={{ color: '#6A6E73', fontSize: '14px', lineHeight: '1.6' }}>
-                      {info.content}
-                    </Text>
-                  </div>
-                  <div style={{ marginTop: 'auto' }}>
+                  <div style={{ flex: '0 0 auto', alignSelf: 'flex-start' }}>
                     <Button 
                       type="default"
                       style={{
@@ -569,7 +571,7 @@ const HomePage: React.FC = () => {
         backgroundSize:'1920px 200px',
         textAlign: 'center'
       }}>
-        <div style={{ maxWidth: '1920px', margin: '0', width: '1920px' }}>
+        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
           <Title level={2} style={{ color: '#0A0B0D', fontSize: '28px', marginBottom: '16px' }}>
            Register and receive a free trial channel ！
           </Title>

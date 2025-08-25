@@ -25,15 +25,15 @@ const LoginModal: React.FC<LoginModalProps> = ({
       await new Promise(resolve => setTimeout(resolve, 1000));
       
       if (type === 'login') {
-        message.success('登录成功！');
+        message.success('Login successful!');
       } else {
-        message.success('注册成功！');
+        message.success('Registration successful!');
       }
       
       form.resetFields();
       onCancel();
     } catch (error) {
-      message.error('操作失败，请重试');
+      message.error('Operation failed, please try again');
     }
   };
 
@@ -46,27 +46,27 @@ const LoginModal: React.FC<LoginModalProps> = ({
     >
       <Form.Item
         name="username"
-        rules={[{ required: true, message: '请输入用户名' }]}
+        rules={[{ required: true, message: 'Please enter username' }]}
       >
         <Input
           prefix={<UserOutlined style={{ color: '#219BF3' }} />}
-          placeholder="用户名/邮箱/手机号"
+          placeholder="Username/Email/Phone"
         />
       </Form.Item>
       
       <Form.Item
         name="password"
-        rules={[{ required: true, message: '请输入密码' }]}
+        rules={[{ required: true, message: 'Please enter password' }]}
       >
         <Input.Password
           prefix={<LockOutlined style={{ color: '#219BF3' }} />}
-          placeholder="密码"
+          placeholder="Password"
         />
       </Form.Item>
 
       <Form.Item>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <Link style={{ color: '#219BF3' }}>忘记密码？</Link>
+          <Link style={{ color: '#219BF3' }}>Forgot password?</Link>
         </div>
       </Form.Item>
 
@@ -82,12 +82,12 @@ const LoginModal: React.FC<LoginModalProps> = ({
             borderColor: '#219BF3'
           }}
         >
-          登录
+          Login
         </Button>
       </Form.Item>
 
       <Divider plain>
-        <Text type="secondary" style={{ fontSize: '14px' }}>其他登录方式</Text>
+        <Text type="secondary" style={{ fontSize: '14px' }}>Other login methods</Text>
       </Divider>
 
       <Space direction="vertical" style={{ width: '100%' }} size="middle">
@@ -96,18 +96,18 @@ const LoginModal: React.FC<LoginModalProps> = ({
           style={{ height: '40px' }}
           icon={<PhoneOutlined />}
         >
-          手机号快捷登录
+          Quick phone login
         </Button>
       </Space>
 
       <div style={{ textAlign: 'center', marginTop: '24px' }}>
         <Text type="secondary">
-          还没有账号？
+          Don't have an account?
           <Link 
             onClick={() => onTypeChange('register')}
             style={{ color: '#219BF3', marginLeft: '4px' }}
           >
-            立即注册
+            Register now
           </Link>
         </Text>
       </div>
@@ -123,47 +123,47 @@ const LoginModal: React.FC<LoginModalProps> = ({
     >
       <Form.Item
         name="username"
-        rules={[{ required: true, message: '请输入用户名' }]}
+        rules={[{ required: true, message: 'Please enter username' }]}
       >
         <Input
           prefix={<UserOutlined style={{ color: '#219BF3' }} />}
-          placeholder="用户名"
+          placeholder="Username"
         />
       </Form.Item>
 
       <Form.Item
         name="email"
         rules={[
-          { required: true, message: '请输入邮箱' },
-          { type: 'email', message: '请输入正确的邮箱格式' }
+          { required: true, message: 'Please enter email' },
+          { type: 'email', message: 'Please enter valid email format' }
         ]}
       >
         <Input
           prefix={<MailOutlined style={{ color: '#219BF3' }} />}
-          placeholder="邮箱"
+          placeholder="Email"
         />
       </Form.Item>
 
       <Form.Item
         name="phone"
-        rules={[{ required: true, message: '请输入手机号' }]}
+        rules={[{ required: true, message: 'Please enter phone number' }]}
       >
         <Input
           prefix={<PhoneOutlined style={{ color: '#219BF3' }} />}
-          placeholder="手机号"
+          placeholder="Phone number"
         />
       </Form.Item>
       
       <Form.Item
         name="password"
         rules={[
-          { required: true, message: '请输入密码' },
-          { min: 6, message: '密码至少6位' }
+          { required: true, message: 'Please enter password' },
+          { min: 6, message: 'Password must be at least 6 characters' }
         ]}
       >
         <Input.Password
           prefix={<LockOutlined style={{ color: '#219BF3' }} />}
-          placeholder="密码"
+          placeholder="Password"
         />
       </Form.Item>
 
@@ -171,20 +171,20 @@ const LoginModal: React.FC<LoginModalProps> = ({
         name="confirmPassword"
         dependencies={['password']}
         rules={[
-          { required: true, message: '请确认密码' },
+          { required: true, message: 'Please confirm password' },
           ({ getFieldValue }) => ({
             validator(_, value) {
               if (!value || getFieldValue('password') === value) {
                 return Promise.resolve();
               }
-              return Promise.reject(new Error('两次输入的密码不一致'));
+              return Promise.reject(new Error('Passwords do not match'));
             },
           }),
         ]}
       >
         <Input.Password
           prefix={<LockOutlined style={{ color: '#219BF3' }} />}
-          placeholder="确认密码"
+          placeholder="Confirm password"
         />
       </Form.Item>
 
@@ -200,18 +200,18 @@ const LoginModal: React.FC<LoginModalProps> = ({
             borderColor: '#219BF3'
           }}
         >
-          注册
+          Register
         </Button>
       </Form.Item>
 
       <div style={{ textAlign: 'center', marginTop: '24px' }}>
         <Text type="secondary">
-          已有账号？
+          Already have an account?
           <Link 
             onClick={() => onTypeChange('login')}
             style={{ color: '#219BF3', marginLeft: '4px' }}
           >
-            立即登录
+            Login now
           </Link>
         </Text>
       </div>
@@ -222,7 +222,7 @@ const LoginModal: React.FC<LoginModalProps> = ({
     <Modal
       title={
         <div style={{ textAlign: 'center', fontSize: '20px', fontWeight: '600' }}>
-          {type === 'login' ? '用户登录' : '用户注册'}
+          {type === 'login' ? 'User Login' : 'User Registration'}
         </div>
       }
       open={visible}

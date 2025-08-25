@@ -12,37 +12,37 @@ const TunnelPage: React.FC = () => {
   const tunnelFeatures = [
     {
       icon: <SecurityScanOutlined style={{ fontSize: '32px', color: '#219BF3' }} />,
-      title: '安全加密',
-      description: '采用军用级加密技术，确保数据传输安全'
+      title: 'Security Encryption',
+      description: 'Military-grade encryption technology ensures secure data transmission'
     },
     {
       icon: <GlobalOutlined style={{ fontSize: '32px', color: '#219BF3' }} />,
-      title: '全球节点',
-      description: '遍布全球的服务器节点，就近接入更稳定'
+      title: 'Global Nodes',
+      description: 'Global server nodes for more stable nearby access'
     },
     {
       icon: <SettingOutlined style={{ fontSize: '32px', color: '#219BF3' }} />,
-      title: '灵活配置',
-      description: '支持多种隧道配置，满足不同业务需求'
+      title: 'Flexible Configuration',
+      description: 'Support multiple tunnel configurations to meet different business needs'
     }
   ];
 
   const setupSteps = [
     {
-      title: '注册账号',
-      description: '完成账号注册和实名认证'
+      title: 'Register Account',
+      description: 'Complete account registration and identity verification'
     },
     {
-      title: '选择套餐',
-      description: '根据需求选择合适的服务套餐'
+      title: 'Choose Plan',
+      description: 'Choose the right service plan based on your needs'
     },
     {
-      title: '配置隧道',
-      description: '设置隧道参数和访问规则'
+      title: 'Configure Tunnel',
+      description: 'Set tunnel parameters and access rules'
     },
     {
-      title: '开始使用',
-      description: '配置完成，开始享受服务'
+      title: 'Start Using',
+      description: 'Configuration complete, start enjoying the service'
     }
   ];
 
@@ -55,10 +55,10 @@ const TunnelPage: React.FC = () => {
       }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto', textAlign: 'center' }}>
           <Title level={1} style={{ fontSize: '36px', color: '#333', marginBottom: '16px' }}>
-            开通专属隧道
+            Activate Dedicated Tunnel
           </Title>
           <Paragraph style={{ fontSize: '18px', color: '#666', marginBottom: '32px' }}>
-            快速开通您的专属网络隧道，享受安全、稳定、高速的远程连接服务
+            Quickly activate your dedicated network tunnel and enjoy secure, stable, high-speed remote connection services
           </Paragraph>
         </div>
       </div>
@@ -93,7 +93,7 @@ const TunnelPage: React.FC = () => {
       <div style={{ padding: '60px 24px', background: '#fafbfc' }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
           <Title level={2} style={{ textAlign: 'center', marginBottom: '48px' }}>
-            开通流程
+            Activation Process
           </Title>
           <Steps current={-1} style={{ marginBottom: '48px' }}>
             {setupSteps.map((step, index) => (
@@ -113,7 +113,7 @@ const TunnelPage: React.FC = () => {
           <Card
             title={
               <Title level={3} style={{ margin: 0, textAlign: 'center' }}>
-                申请开通隧道
+                Apply for Tunnel Activation
               </Title>
             }
             styles={{ body: { padding: '32px' } }}
@@ -126,20 +126,20 @@ const TunnelPage: React.FC = () => {
               <Row gutter={[16, 0]}>
                 <Col xs={24} md={12}>
                   <Form.Item
-                    label="企业名称"
+                    label="Company Name"
                     name="companyName"
-                    rules={[{ required: true, message: '请输入企业名称' }]}
+                    rules={[{ required: true, message: 'Please enter company name' }]}
                   >
-                    <Input placeholder="请输入企业名称" />
+                    <Input placeholder="Please enter company name" />
                   </Form.Item>
                 </Col>
                 <Col xs={24} md={12}>
                   <Form.Item
-                    label="联系人姓名"
+                    label="Contact Name"
                     name="contactName"
-                    rules={[{ required: true, message: '请输入联系人姓名' }]}
+                    rules={[{ required: true, message: 'Please enter contact name' }]}
                   >
-                    <Input placeholder="请输入联系人姓名" />
+                    <Input placeholder="Please enter contact name" />
                   </Form.Item>
                 </Col>
               </Row>
@@ -147,46 +147,46 @@ const TunnelPage: React.FC = () => {
               <Row gutter={[16, 0]}>
                 <Col xs={24} md={12}>
                   <Form.Item
-                    label="联系电话"
+                    label="Phone Number"
                     name="phone"
-                    rules={[{ required: true, message: '请输入联系电话' }]}
+                    rules={[{ required: true, message: 'Please enter phone number' }]}
                   >
-                    <Input placeholder="请输入联系电话" />
+                    <Input placeholder="Please enter phone number" />
                   </Form.Item>
                 </Col>
                 <Col xs={24} md={12}>
                   <Form.Item
-                    label="邮箱地址"
+                    label="Email Address"
                     name="email"
                     rules={[
-                      { required: true, message: '请输入邮箱地址' },
-                      { type: 'email', message: '请输入正确的邮箱格式' }
+                      { required: true, message: 'Please enter email address' },
+                      { type: 'email', message: 'Please enter valid email format' }
                     ]}
                   >
-                    <Input placeholder="请输入邮箱地址" />
+                    <Input placeholder="Please enter email address" />
                   </Form.Item>
                 </Col>
               </Row>
 
               <Form.Item
-                label="服务套餐"
+                label="Service Plan"
                 name="package"
-                rules={[{ required: true, message: '请选择服务套餐' }]}
+                rules={[{ required: true, message: 'Please select service plan' }]}
               >
-                <Select placeholder="请选择服务套餐">
-                  <Select.Option value="basic">基础版 - ¥299/月</Select.Option>
-                  <Select.Option value="professional">专业版 - ¥599/月</Select.Option>
-                  <Select.Option value="enterprise">企业版 - ¥1299/月</Select.Option>
+                <Select placeholder="Please select service plan">
+                  <Select.Option value="basic">Basic Plan - ¥299/month</Select.Option>
+                  <Select.Option value="professional">Professional Plan - ¥599/month</Select.Option>
+                  <Select.Option value="enterprise">Enterprise Plan - ¥1299/month</Select.Option>
                 </Select>
               </Form.Item>
 
               <Form.Item
-                label="业务需求描述"
+                label="Business Requirements Description"
                 name="requirements"
               >
                 <Input.TextArea 
                   rows={4} 
-                  placeholder="请简述您的业务需求和使用场景"
+                  placeholder="Please briefly describe your business requirements and usage scenarios"
                 />
               </Form.Item>
 
@@ -204,7 +204,7 @@ const TunnelPage: React.FC = () => {
                     marginTop: '16px'
                   }}
                 >
-                  提交申请
+                  Submit Application
                 </Button>
               </Form.Item>
             </Form>

@@ -58,7 +58,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* 强制所有元素使用阿里巴巴普惠体 */
+/* Force all elements to use Alibaba PuHuiTi font */
 * {
   font-family: 'Alibaba PuHuiTi', sans-serif !important;
 }

@@ -1,13 +1,13 @@
 {
   "name": "wangyunchuan-website",
   "version": "1.0.0",
-  "description": "网云穿官方网站 - 专业的远程接入解决方案",
+  "description": "NetCloudTunnel Official Website - Professional Remote Access Solutions",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start"
   },
-  "author": "网云穿团队",
+  "author": "NetCloudTunnel Team",
   "license": "MIT",
   "dependencies": {
     "@ant-design/colors": "^7.2.1",

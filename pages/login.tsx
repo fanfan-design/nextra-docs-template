@@ -14,14 +14,14 @@ const LoginPage: React.FC = () => {
   const handleLogin = async (values: any) => {
     setLoading(true);
     try {
-      // 模拟登录API调用
+      // Simulate login API call
       await new Promise(resolve => setTimeout(resolve, 1000));
       
-      message.success('登录成功！');
-      // 登录成功后跳转到首页
+      message.success('Login successful!');
+      // Redirect to homepage after successful login
       router.push('/');
     } catch (error) {
-      message.error('登录失败，请检查用户名和密码');
+      message.error('Login failed, please check your username and password');
     } finally {
       setLoading(false);
     }
@@ -34,8 +34,9 @@ const LoginPage: React.FC = () => {
   return (
     <>
       <Head>
-        <title>用户登录 - 网云穿</title>
-        <meta name="description" content="网云穿用户登录页面" />
+        <title>User Login - NetCloudTunnel</title>
+        <meta name="description" content="NetCloudTunnel user login page" />
+
       </Head>
       
       <div style={{
@@ -49,7 +50,7 @@ const LoginPage: React.FC = () => {
         justifyContent: 'flex-end',
         position: 'relative'
       }}>
-        {/* 背景遮罩层 */}
+        {/* Background overlay */}
         <div style={{
           position: 'absolute',
           top: 0,
@@ -60,7 +61,7 @@ const LoginPage: React.FC = () => {
           zIndex: 1
         }} />
         
-        {/* 右侧面板 - 640x1080，紧贴右边无边距 */}
+        {/* Right panel - 640x1080, tight to right edge with no margin */}
         <div style={{
           width: '640px',
           height: '100vh',
@@ -73,7 +74,7 @@ const LoginPage: React.FC = () => {
           zIndex: 2,
           position: 'relative'
         }}>
-          {/* 主要内容区域 */}
+          {/* Main content area */}
           <div style={{
             width: '100%',
             maxWidth: '360px',
@@ -83,7 +84,7 @@ const LoginPage: React.FC = () => {
             flexDirection: 'column',
             justifyContent: 'center'
           }}>
-            {/* Logo和标题 */}
+            {/* Logo and title */}
             <div style={{ textAlign: 'center', marginBottom: '24px' }}>
               <div style={{
                 display: 'flex',
@@ -91,32 +92,27 @@ const LoginPage: React.FC = () => {
                 justifyContent: 'center',
                 marginBottom: '16px'
               }}>
-                <div style={{
-                  width: '32px',
-                  height: '32px',
-                  background: 'linear-gradient(135deg, #219BF3 0%, #1890ff 100%)',
-                  borderRadius: '8px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: '#fff',
-                  fontSize: '16px',
-                  fontWeight: 'bold',
-                  marginRight: '12px'
-                }}>
-                  W
-                </div>
+                <img
+                  src="/images/logo.png"
+                  alt="NetCloudTunnel Logo"
+                  style={{
+                    height: '36px',
+                    width: 'auto',
+                    marginRight: '12px',
+                    objectFit: 'contain'
+                  }}
+                />
                 <Title level={2} style={{ 
                   margin: 0, 
                   color: '#333',
                   fontSize: '20px'
                 }}>
-                  网云穿
+                  NetCloudTunnel
                 </Title>
               </div>
             </div>
 
-            {/* 登录表单选项卡 */}
+            {/* Login form tabs */}
             <div style={{ marginBottom: '20px', textAlign: 'center' }}>
               <Space size="middle">
                 <Text 
@@ -129,7 +125,7 @@ const LoginPage: React.FC = () => {
                     paddingBottom: '4px'
                   }}
                 >
-                  一键注册/登录
+                  Quick Register/Login
                 </Text>
                 <Text 
                   style={{ 
@@ -138,12 +134,12 @@ const LoginPage: React.FC = () => {
                     cursor: 'pointer'
                   }}
                 >
-                  密码登录
+                  Password Login
                 </Text>
               </Space>
             </div>
 
-            {/* 登录表单 */}
+            {/* Login form */}
             <Form
               form={form}
               onFinish={handleLogin}
@@ -151,13 +147,13 @@ const LoginPage: React.FC = () => {
               size="large"
             >
               <Form.Item
-                label="用户名/手机号"
+                label="Username/Phone"
                 name="username"
-                rules={[{ required: true, message: '请输入用户名或手机号' }]}
+                rules={[{ required: true, message: 'Please enter username or phone number' }]}
               >
                 <Input
                   prefix={<UserOutlined style={{ color: '#bfbfbf' }} />}
-                  placeholder="请输入用户名或手机号"
+                  placeholder="Please enter username or phone number"
                   style={{
                     height: '40px',
                     borderRadius: '6px',
@@ -167,13 +163,13 @@ const LoginPage: React.FC = () => {
               </Form.Item>
 
               <Form.Item
-                label="密码"
+                label="Password"
                 name="password"
-                rules={[{ required: true, message: '请输入密码' }]}
+                rules={[{ required: true, message: 'Please enter password' }]}
               >
                 <Input.Password
                   prefix={<LockOutlined style={{ color: '#bfbfbf' }} />}
-                  placeholder="请输入登录密码"
+                  placeholder="Please enter login password"
                   style={{
                     height: '40px',
                     borderRadius: '6px',
@@ -182,16 +178,16 @@ const LoginPage: React.FC = () => {
                 />
               </Form.Item>
 
-              {/* 记住登录和忘记密码 */}
+              {/* Remember login and forgot password */}
               <div style={{
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
                 marginBottom: '20px'
               }}>
-                <Checkbox>记住登录</Checkbox>
+                <Checkbox>Remember me</Checkbox>
                 <Link style={{ color: '#219BF3', fontSize: '12px' }}>
-                  忘记密码？
+                  Forgot password?
                 </Link>
               </div>
 
@@ -210,38 +206,38 @@ const LoginPage: React.FC = () => {
                     borderRadius: '6px'
                   }}
                 >
-                  登录
+                  Login
                 </Button>
               </Form.Item>
 
-              {/* 注册链接 */}
+              {/* Register link */}
               <div style={{ textAlign: 'center', marginBottom: '12px' }}>
                 <Text style={{ color: '#999', fontSize: '12px' }}>
-                  还没有账号？
+                  Don't have an account?
                   <Link 
                     style={{ color: '#219BF3', marginLeft: '8px' }}
                     onClick={handleGoToRegister}
                   >
-                    立即注册
+                    Register now
                   </Link>
                 </Text>
               </div>
 
-              {/* 协议提示 */}
+              {/* Agreement notice */}
               <div style={{ textAlign: 'center', marginTop: '12px' }}>
                 <Text style={{ 
                   color: '#999', 
                   fontSize: '10px',
                   lineHeight: '1.5'
                 }}>
-                  登录即代表同意
-                  <Link style={{ color: '#219BF3' }}>《网云穿用户协议》</Link>
+                  Login means you agree to
+                  <Link style={{ color: '#219BF3' }}> NetCloudTunnel User Agreement</Link>
                 </Text>
               </div>
             </Form>
           </div>
           
-          {/* 底部法律声明 - 固定在面板底部，14px字体，不换行 */}
+          {/* Bottom legal statements - fixed at panel bottom, 12px font, no wrapping */}
           <div style={{
             width: '100%',
             textAlign: 'center',
@@ -255,11 +251,11 @@ const LoginPage: React.FC = () => {
               textOverflow: 'ellipsis',
               padding: '0 20px'
             }}>
-              <Link style={{ color: '#999', marginRight: '16px' }}>法律声明</Link>
-              <Link style={{ color: '#999', marginRight: '16px' }}>隐私权保护声明</Link>
-              <Link style={{ color: '#999', marginRight: '16px' }}>可能发生的隐性收费</Link>
-              <Link style={{ color: '#999', marginRight: '16px' }}>用户协议</Link>
-              <Link style={{ color: '#999' }}>账号申诉</Link>
+              <Link style={{ color: '#fff', marginRight: '16px' }}>Legal Notice</Link>
+              <Link style={{ color: '#fff', marginRight: '16px' }}>Privacy Policy</Link>
+              <Link style={{ color: '#fff', marginRight: '16px' }}>Potential Hidden Charges</Link>
+              <Link style={{ color: '#fff', marginRight: '16px' }}>User Agreement</Link>
+              <Link style={{ color: '#fff' }}>Account Appeal</Link>
             </div>
           </div>
         </div>
